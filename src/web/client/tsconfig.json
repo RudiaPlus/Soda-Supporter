@@ -1,0 +1,20 @@
+{
+  // 画面（ブラウザ）用。Node 側とは使える API が違うので、型検査を分けている
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    // 翻訳ファイル（JSON）を Bot と同じものから読むため
+    "resolveJsonModule": true
+  },
+  "include": [".", "../../i18n/i18next.d.ts"]
+}

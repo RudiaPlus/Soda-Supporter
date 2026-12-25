@@ -1,0 +1,227 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`あいさつ > 見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### おはようございます、ソーダです",
+        "type": 10,
+      },
+      {
+        "content": "プロジェクトの管理から、チーム制作やイベントの運営まで、ソーダがお手伝いします。",
+        "type": 10,
+      },
+      {
+        "spacing": 1,
+        "type": 14,
+      },
+      {
+        "content": "**できること**
+⏳ \`/プロジェクト\` で締め切りを管理する
+📝 \`/タスク\` でだれが何をやるかを決める
+🏁 \`/イベント\` でハッカソンやゲームジャムの参加を受け付け、チームを決める
+🗓️ \`/予定合わせ\` でみんなの都合を集める
+📌 大事な発言を右クリック →「アプリ」→「要点に追加」
+🔔 \`/リマインド\` で、やることを忘れないようにお知らせ
+💬 メッセージを右クリック →「アプリ」→「あとで返信する」
+⏱️ \`/ポモドーロ\` で作業と休憩をくり返す",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "soda:help",
+            "emoji": undefined,
+            "label": "使い方を見る",
+            "style": 1,
+            "type": 2,
+          },
+          {
+            "custom_id": "soda:poke",
+            "emoji": {
+              "animated": false,
+              "id": undefined,
+              "name": "🫧",
+            },
+            "label": "つついてみる",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;
+
+exports[`ポモドーロの DM > 一時停止中 の見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### <:soda_tomato:1> 一時停止中（作業）",
+        "type": 10,
+      },
+      {
+        "content": "残り 15分・1回目",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "pomo:act:resume",
+            "emoji": undefined,
+            "label": "再開",
+            "style": 1,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:skip",
+            "emoji": undefined,
+            "label": "休憩に進む",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:stop",
+            "emoji": undefined,
+            "label": "終了",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;
+
+exports[`ポモドーロの DM > 休憩中 の見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### <:soda_tomato:1> 休憩の時間です",
+        "type": 10,
+      },
+      {
+        "content": "<t:1796009100:t> まで（<t:1796009100:R>）・3回目
+-# ひと息つきましょう。水分補給も大事です。",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "pomo:act:pause",
+            "emoji": undefined,
+            "label": "一時停止",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:skip",
+            "emoji": undefined,
+            "label": "作業に進む",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:stop",
+            "emoji": undefined,
+            "label": "終了",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;
+
+exports[`ポモドーロの DM > 作業中 の見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### <:soda_tomato:1> 作業の時間です",
+        "type": 10,
+      },
+      {
+        "content": "<t:1796009100:t> まで（<t:1796009100:R>）・1回目
+-# 集中していきましょう。区切りになったらお知らせします。",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "pomo:act:pause",
+            "emoji": undefined,
+            "label": "一時停止",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:skip",
+            "emoji": undefined,
+            "label": "休憩に進む",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "pomo:act:stop",
+            "emoji": undefined,
+            "label": "終了",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;
+
+exports[`ポモドーロの DM > 止めた の見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### <:soda_tomato:1> ポモドーロを終了しました",
+        "type": 10,
+      },
+      {
+        "content": "おつかれさまです。",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "pomo:act:start",
+            "emoji": undefined,
+            "label": "もう一度開始",
+            "style": 1,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;

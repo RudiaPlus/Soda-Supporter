@@ -1,0 +1,82 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`イベントのボード > 見た目が意図せず変わっていない 1`] = `
+[
+  {
+    "accent_color": 3126750,
+    "components": [
+      {
+        "content": "### ⏳ ゲームジャム",
+        "type": 10,
+      },
+      {
+        "content": "まだ締め切りはありません。「締め切りを追加」から登録できます。",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "dl:add:1",
+            "emoji": undefined,
+            "label": "締め切りを追加",
+            "style": 1,
+            "type": 2,
+          },
+          {
+            "custom_id": "dl:manage:1",
+            "emoji": undefined,
+            "label": "締め切りを完了・取り消す",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+      {
+        "spacing": 1,
+        "type": 14,
+      },
+      {
+        "content": "-# 参加 7人 ・ チーム 2
+・**チーム1**　3/4人 ・ 募集中
+・**チーム2**　3/4人 ・ 募集中",
+        "type": 10,
+      },
+      {
+        "components": [
+          {
+            "custom_id": "event:join:1",
+            "emoji": undefined,
+            "label": "参加する",
+            "style": 1,
+            "type": 2,
+          },
+          {
+            "custom_id": "event:pick:1",
+            "emoji": undefined,
+            "label": "チームを選ぶ",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "event:create:1",
+            "emoji": undefined,
+            "label": "チームを作成",
+            "style": 2,
+            "type": 2,
+          },
+          {
+            "custom_id": "event:leave:1",
+            "emoji": undefined,
+            "label": "参加をやめる",
+            "style": 2,
+            "type": 2,
+          },
+        ],
+        "type": 1,
+      },
+    ],
+    "type": 17,
+  },
+]
+`;

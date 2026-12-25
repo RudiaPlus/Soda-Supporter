@@ -1,0 +1,21 @@
+node_modules/
+coverage/
+dist/
+*.log
+
+# トークンなどの秘密情報。.env.example だけをコミットする
+.env
+.env.*
+!.env.example
+# クラウドに渡す秘密の値（npm run fly-secrets が作る）
+secrets/
+
+# ローカルDB（起動時に自動で作られる）
+data/
+
+# Claude Code の手元の設定（プレビューの起動設定など）
+.claude/
+
+# 作者の手元だけの記録（経緯・計画・公開の手順）。公開するリポジトリには入れない
+docs/local/
+AGENTS.md

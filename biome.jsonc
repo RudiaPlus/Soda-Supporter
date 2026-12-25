@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!**/node_modules", "!**/coverage", "!**/__snapshots__", "!**/db/migrations"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // 詳しい指定を先に書くなという決まり。styles.css は画面ごとにまとめて並べているので、
+        // 別の画面の、同じ要素に当たらないものどうしまで警告になり、本当の問題が埋もれる
+        "noDescendingSpecificity": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/web/client/**", "!src/web/client/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react-aria-components": "Import the part from ./ui/index.ts instead.",
+                  "react-aria": "Import the part from ./ui/index.ts instead.",
+                  "@internationalized/date": "Import the part from ./ui/index.ts instead."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

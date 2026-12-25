@@ -1,0 +1,136 @@
+{
+  "removedText": "削除済み-{{name}}",
+  "removedVoice": "削除済み {{name}}",
+  "command": {
+    "event": { "name": "イベント", "description": "ハッカソンやゲームジャムの参加とチーム" },
+    "create": {
+      "name": "作成",
+      "description": "イベントを作成し、このチャンネルに参加とチームのボードを投稿する"
+    },
+    "nameOption": { "name": "名前", "description": "例: ゲームジャム2027" },
+    "joinMode": {
+      "name": "チームの決め方",
+      "description": "省略すると「両方」",
+      "assign": "運営が決める",
+      "self": "参加者が選ぶ",
+      "both": "両方"
+    },
+    "teamSize": { "name": "定員", "description": "1チームの人数の上限（省略すると制限なし）" },
+    "organizerRole": {
+      "name": "運営ロール",
+      "description": "このロールの人も運営として操作できる（省略するとサーバーの管理者だけ）"
+    },
+    "board": { "name": "ボード", "description": "このチャンネルにイベントのボードを再投稿する" },
+    "eventOption": { "name": "イベント", "description": "省略すると、このチャンネルのイベント" },
+    "team": { "name": "チーム", "description": "イベントのチーム" },
+    "add": { "name": "入れる", "description": "メンバーをチームに入れる（運営）" },
+    "remove": { "name": "外す", "description": "メンバーをチームから外す（運営）" },
+    "userOption": { "name": "メンバー", "description": "チームに入れる・外す人" },
+    "teamOption": { "name": "チーム", "description": "入れる先のチーム" },
+    "leaderOption": { "name": "リーダー", "description": "リーダーにする" },
+    "recruit": {
+      "name": "募集",
+      "description": "自分のチームのメンバー募集を始める・止める（リーダー）"
+    },
+    "openOption": { "name": "募集中にする", "description": "True で募集を始め、False で止める" },
+    "show": { "name": "表示", "description": "自分のチームを見る" }
+  },
+  "notFound": "「{{name}}」というイベントが見つかりませんでした。候補から選んでください。",
+  "none": "見られるイベントがありません。Discordボードの「参加する」から参加できます。サーバーの管理者は `/イベント 作成` で新しく作れます。",
+  "many": "イベントが複数あります。「イベント」の欄で選んでください。",
+  "duplicate": "「{{name}}」というプロジェクトがすでにあります。別の名前にしてください。",
+  "teamNotFound": "「{{name}}」というチームが見つかりませんでした。候補から選んでください。",
+  "createForbidden": "イベントを作成できるのは、「サーバー管理」の権限がある人だけです。",
+  "organizersOnly": "この操作ができるのは、イベントの運営だけです。",
+  "created": "イベントを作成しました。参加する人は、このボードの「参加する」から参加できます。",
+  "createdMissing": "⚠️ Bot に{{names}}の権限が無いため、チームのロールとチャンネルを作成できません。サーバーの管理者が権限を追加すると作成できます。",
+  "permissionName": "「{{name}}」",
+  "ended": "このイベントは終了しています。",
+  "board": {
+    "people": "参加 {{participants}}人 ・ チーム {{teams}}",
+    "closed": "参加の受け付けは終了しました",
+    "locked": "チームは確定しました",
+    "noTeams": "まだチームはありません。",
+    "teamLine": "・**{{name}}**　{{members}}",
+    "members": "{{count}}人",
+    "membersOf": "{{count}}/{{capacity}}人",
+    "recruiting": " ・ 募集中",
+    "moreTeams": "-# ほか {{count}} チーム（Web のダッシュボードで見られます）",
+    "join": "参加する",
+    "leave": "参加をやめる",
+    "pick": "チームを選ぶ",
+    "create": "チームを作成"
+  },
+  "joined": "参加しました。{{next}}",
+  "joinedAssign": "チームは運営が決めます。決まったらチームのチャンネルが見えるようになります。",
+  "joinedSelf": "「チームを選ぶ」で募集中のチームに入るか、「チームを作成」で自分のチームを作れます。",
+  "registrationClosed": "参加の受け付けは終了しています。",
+  "left": "参加をやめました。",
+  "notJoined": "まだ参加していません。",
+  "picker": {
+    "heading": "### チームを選ぶ",
+    "placeholder": "入るチームを選ぶ…",
+    "option": "{{name}}（{{members}}）",
+    "empty": "現在、募集中で空きのあるチームはありません。「チームを作成」で自分のチームを作れます。",
+    "page": "{{page}} / {{pages}}",
+    "prev": "前へ",
+    "next": "次へ"
+  },
+  "refusal": {
+    "locked": "チームはすでに確定しています。移りたいときは運営に頼んでください。",
+    "assign-only": "このイベントのチームは運営が決めます。",
+    "not-recruiting": "このチームは現在メンバーを募集していません。",
+    "full": "このチームは定員に達しています。",
+    "closed": "参加の受け付けは終了しています。",
+    "already": "すでにこのチームに入っています。",
+    "gone": "このチームは削除されています。"
+  },
+  "joinedTeam": "「{{team}}」に入りました。チームのチャンネルは、1分ほどで見えるようになります。",
+  "movedTeam": "「{{team}}」に移りました。前のチームのチャンネルは見えなくなります。",
+  "createModal": {
+    "title": "チームを作成",
+    "name": "チームの名前",
+    "placeholder": "例: チームソーダ"
+  },
+  "teamDuplicate": "「{{name}}」というチームがすでにあります。別の名前にしてください。",
+  "teamCreated": "「{{name}}」を作成し、リーダーになりました。募集中になっているので、ほかの人も入れます。",
+  "assigned": "<@{{userId}}> さんを「{{team}}」に入れました。",
+  "removed": "<@{{userId}}> さんをチームから外しました。",
+  "notInTeam": "<@{{userId}}> さんはチームに入っていません。",
+  "youNotInTeam": "まだチームに入っていません。",
+  "leadersOnly": "募集を始めたり止めたりできるのは、チームのリーダーだけです。",
+  "recruitStart": "募集を始める",
+  "recruitStop": "募集を止める",
+  "recruitOn": "「{{team}}」のメンバー募集を始めました。",
+  "recruitOff": "「{{team}}」のメンバー募集を止めました。",
+  "teamBoard": {
+    "heading": "### 🫧 {{team}}",
+    "event": "-# {{event}} のチーム",
+    "members": "**メンバー**\n{{members}}",
+    "leader": "👑 ",
+    "member": "{{mark}}<@{{userId}}>",
+    "noMembers": "まだメンバーはいません。",
+    "next": "**次の締め切り：{{title}}**\n{{when}}",
+    "noDeadline": "これからの締め切りはありません。"
+  },
+  "showTeam": "あなたのチームは「{{team}}」です。{{channel}}",
+  "teamChannel": "チャンネル: <#{{channelId}}>",
+  "syncError": {
+    "missing-permissions": "Bot の権限が足りません（ロールの管理・チャンネルの管理など）",
+    "limit": "サーバーのロールかチャンネルの数が上限に近いため、作成できません",
+    "place-missing": "選んだロールかチャンネルが Discord で削除されています。チームを編集して選び直してください",
+    "no-access": "選んだチャンネルを Bot が閲覧できません。Discord で Bot に権限を追加してから、チームを編集して保存してください",
+    "missingNamed": "Bot の権限が足りません（{{names}}）",
+    "unknown": "原因の分からないエラーです。自動でもう一度試します"
+  },
+  "permission": {
+    "ViewChannel": "チャンネルを見る",
+    "SendMessages": "メッセージを送信",
+    "ReadMessageHistory": "メッセージ履歴を読む",
+    "ManageRoles": "ロールの管理",
+    "ManageChannels": "チャンネルの管理",
+    "PinMessages": "メッセージをピン留め",
+    "Connect": "接続",
+    "Speak": "発言"
+  }
+}

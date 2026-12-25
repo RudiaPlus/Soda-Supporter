@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 推奨の 24 と、いま動作を保証している最低ラインの 20 の両方で確認する
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # 画面のビルドが壊れていないか。Docker でも同じビルドを使う
+      - run: npm run web:build
+      # デモのサイトは、サーバーのコードもブラウザ用にまとめる。Node の機能を足して壊れていないか
+      - run: npm run demo:build
+
+  # 画面の動きのテスト。ubuntu-latest に入っている Chrome を使う
+  # main へは PR を通すので、そのときだけ走らせる
+  motion:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:motion
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t soda .
+      # コンテナは tsx を使わず Node 24 の型の取り外しで動かす。読み込めない書き方が混ざっていないかを、
+      # Bot を起動せずに（トークン無しで）全部のコマンドと Web の入口を読み込んで確かめる
+      - run: >-
+          docker run --rm soda node -e
+          "await import('./src/interactions/index.ts'); await import('./src/web/start.ts'); await import('./src/db/client.ts')"

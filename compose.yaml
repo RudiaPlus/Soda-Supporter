@@ -1,0 +1,14 @@
+# 自宅サーバーなどで動かす例。docker compose up -d で起動する
+# 秘密の値は .env に書く（このファイルには書かない）
+services:
+  soda:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # コンテナの中で待ち受けるポート。外に出すポートは下の ports で変える
+      SODA_WEB_PORT: "3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data

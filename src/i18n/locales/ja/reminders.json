@@ -1,0 +1,81 @@
+{
+  "command": {
+    "remind": {
+      "name": "リマインド",
+      "description": "リマインダーを設定する"
+    },
+    "when": {
+      "name": "いつ",
+      "description": "例: 明日の15時 / 30分後 / 金曜日の夜"
+    },
+    "what": {
+      "name": "内容",
+      "description": "お知らせする内容"
+    },
+    "to": {
+      "name": "送り先",
+      "description": "お知らせの送り先（省略するとこのチャンネル）",
+      "channel": "このチャンネル",
+      "dm": "DM（自分だけ）"
+    },
+    "reminders": {
+      "name": "リマインダー一覧",
+      "description": "自分のリマインダーを見る・取り消す"
+    }
+  },
+  "choiceParsed": "{{at}}（{{input}}）",
+  "choicePreset": "{{label}} → {{at}}",
+  "choicePast": "過ぎた日時は設定できません",
+  "choiceUnparsed": "読み取れませんでした。例: 明日の15時 / 30分後 / 金曜日の夜",
+  "gone": {
+    "cancelled": "このリマインダーは {{at}} に取り消されています。",
+    "done": "このリマインダーは {{at}} に完了しています。",
+    "sent": "このリマインダーは {{at}} にお知らせしました。",
+    "failed": "Discord に送信できなかったため、{{at}} に停止しました。",
+    "deleted": "このリマインダーは削除されています。"
+  },
+  "notYours": "これは <@{{userId}}> さんのリマインダーなので、操作できません。",
+  "laterReply": {
+    "command": "あとで返信する",
+    "gone": "この「あとで返信」は削除されています。もう一度メッセージを右クリックしてください。",
+    "noText": "（本文なし：画像や添付のみ）",
+    "content": "<@{{authorId}}> さんのメッセージ\n{{body}}",
+    "pickerHeading": "### 💬 あとで返信する",
+    "custom": "日時を入力する",
+    "modalTitle": "いつお知らせしますか？",
+    "modalLabel": "日時",
+    "modalExample": "例: 明日の15時 / 30分後 / 金曜日の夜 / 12/5 10時"
+  },
+  "deliver": {
+    "channel": "このチャンネル",
+    "dm": "DM"
+  },
+  "whenExamples": "`明日の15時` `30分後` `金曜日の夜` `12/5 10時`",
+  "heading": {
+    "remind": "🔔 リマインダー",
+    "later-reply": "💬 返信を忘れていませんか？"
+  },
+  "createdHeading": {
+    "remind": "🔔 リマインダーを設定しました",
+    "later-reply": "💬 あとでお知らせします"
+  },
+  "snoozeHours": "{{count}}時間後にもう一度お知らせ",
+  "snoozeMinutes": "{{count}}分後にもう一度お知らせ",
+  "createdWhen": "{{at}}（{{relative}}）に{{deliver}}でお知らせします。\n-# {{line}}",
+  "cancel": "取り消す",
+  "done": "完了にする",
+  "openSource": "元のメッセージを開く",
+  "mentionTo": "<@{{userId}}> さんへ",
+  "setAt": "-# {{at}} に設定",
+  "doneHeading": "### ✅ リマインダーを完了にしました",
+  "doneAt": "{{content}}\n-# {{at}} に完了 ・ {{line}}",
+  "snoozedHeading": "### ⏰ あとでもう一度お知らせします",
+  "snoozedWhen": "{{content}}\n{{at}}（{{relative}}）",
+  "cancelled": "リマインダーを取り消しました。\n{{content}}",
+  "listHeading": "### 🔔 あなたのリマインダー",
+  "listEmpty": "予定しているリマインダーはありません。\n`/リマインド` で追加できます。",
+  "listItem": "**{{at}}**（{{relative}}）・{{deliver}}\n{{content}}",
+  "listLimit": "-# 近い順に {{count}} 件まで表示しています",
+  "whenPast": "「{{input}}」はすでに過ぎています。設定できるのは、これから先の日時だけです。",
+  "whenUnparsed": "「{{input}}」を日時として読み取れませんでした。\n例: {{examples}}"
+}

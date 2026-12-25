@@ -1,0 +1,29 @@
+{
+  "command": {
+    "pomodoro": { "name": "ポモドーロ", "description": "作業と休憩をくり返すタイマー" },
+    "start": {
+      "name": "開始",
+      "description": "ポモドーロを開始する（省略すると作業25分・休憩5分、2回目からは前回の長さ）"
+    },
+    "work": { "name": "作業", "description": "作業の長さ（分）" },
+    "break": { "name": "休憩", "description": "休憩の長さ（分）" },
+    "stop": { "name": "終了", "description": "ポモドーロを終了する" }
+  },
+  "phase": { "work": "作業", "break": "休憩" },
+  "stoppedTitle": "ポモドーロを終了しました",
+  "pausedTitle": "一時停止中（{{phase}}）",
+  "runningTitle": "{{phase}}の時間です",
+  "pausedDetail": "残り {{minutes}}分・{{round}}回目",
+  "runningDetail": "{{until}} まで（{{relative}}）・{{round}}回目\n-# {{line}}",
+  "startAgain": "もう一度開始",
+  "skipToBreak": "休憩に進む",
+  "skipToWork": "作業に進む",
+  "stop": "終了",
+  "resume": "再開",
+  "pause": "一時停止",
+  "replyStarted": "ポモドーロを開始しました。作業と休憩が切り替わるときに、DM でお知らせします。",
+  "replyStopped": "ポモドーロを終了しました。",
+  "replyNone": "動いているポモドーロはありません。",
+  "replyDmFailed": "ポモドーロを開始しました。{{dmFailed}}",
+  "openWeb": "Web で開く"
+}

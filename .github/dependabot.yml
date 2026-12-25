@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # 依存の更新は週1回にまとめる。毎日 PR が並ぶと見きれないため
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Node 20.10 でも動かすため、次の大きな版は手で確かめてから上げる（docs/constraints.md の Web）
+      - dependency-name: vite
+        update-types: [version-update:semver-major]
+      - dependency-name: ical-generator
+        update-types: [version-update:semver-major]
+      - dependency-name: i18next
+        update-types: [version-update:semver-major]
+      - dependency-name: react-i18next
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

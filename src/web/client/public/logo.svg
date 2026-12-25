@@ -1,0 +1,12 @@
+<!-- ソーダのロゴ。ブラウザのアイコン・画面・README は、どれもこのファイルを使う。ロゴは MIT License に含まない（README の「ライセンス」） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ソーダ</title>
+  <path d="M21.4 55.9 L8.8 58.8 L9.9 46 A27.5 27.5 0 1 1 21.4 55.9 Z" fill="#bfe7f4" stroke="#bfe7f4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M6.5 23.6 Q19.8 15.1 33 23.6 T59.5 23.6 A27.5 27.5 0 0 1 21.4 55.9 L8.8 58.8 L9.9 46 A27.5 27.5 0 0 1 6.5 23.6 Z" fill="#2fb5de" stroke="#2fb5de" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M7.5 27.8 Q20.3 19.9 33 27.8 T58.5 27.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#fff">
+    <circle cx="23.5" cy="42.6" r="5.7"/>
+    <circle cx="38.3" cy="38.4" r="4.2"/>
+    <circle cx="36.2" cy="50" r="3"/>
+  </g>
+</svg>

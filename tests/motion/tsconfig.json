@@ -1,0 +1,7 @@
+{
+  // ブラウザの中で動かす関数も書くので、画面の型を足す
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "lib": ["es2023", "dom", "dom.iterable"] },
+  "include": ["."],
+  "exclude": []
+}

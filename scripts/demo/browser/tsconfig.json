@@ -1,0 +1,10 @@
+{
+  // デモのサイト。サーバーのコードをブラウザで動かすので、両方の型を足す
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": [".", "../../../tests/demo", "../../../vite.demo.config.ts"],
+  "exclude": []
+}

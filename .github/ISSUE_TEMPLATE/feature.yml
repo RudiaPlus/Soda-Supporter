@@ -1,0 +1,19 @@
+name: 要望 / Feature request
+description: こんなことができたら、という提案
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること
+      description: どんな場面で、何に困っているか。作り方より先に、困りごとを書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: こうなったらいい
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 今どうしのいでいるか

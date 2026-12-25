@@ -1,0 +1,179 @@
+{
+  "command": {
+    "task": {
+      "name": "タスク",
+      "description": "チームのタスクを作る・完了にする・割り当てる"
+    },
+    "add": {
+      "name": "作成",
+      "description": "タスクを作る"
+    },
+    "done": {
+      "name": "完了",
+      "description": "タスクを完了にする"
+    },
+    "assign": {
+      "name": "割り当て",
+      "description": "タスクの担当を決める（リーダー・運営）"
+    },
+    "cancel": {
+      "name": "取り消す",
+      "description": "タスクを取り消す"
+    },
+    "list": {
+      "name": "一覧",
+      "description": "自分の担当と、チームの未完了のタスクを見る"
+    },
+    "submit": {
+      "name": "提出",
+      "description": "締め切りに成果物のリンクを提出する"
+    },
+    "help": {
+      "name": "ヘルプ",
+      "description": "チームにヘルプを依頼する"
+    },
+    "addMember": {
+      "name": "メンバー追加",
+      "description": "プロジェクトのメンバーに追加する（リーダー・管理者）"
+    },
+    "titleOption": {
+      "name": "名前",
+      "description": "例: タイトル画面を作る"
+    },
+    "aboutOption": {
+      "name": "説明",
+      "description": "どうなれば完了か（任意）"
+    },
+    "whereOption": {
+      "name": "場所",
+      "description": "どのチーム・プロジェクトか（チームのチャンネルなら省略できます）"
+    },
+    "deadlineOption": {
+      "name": "締め切り",
+      "description": "タスクの締め切り（任意）"
+    },
+    "assigneeOption": {
+      "name": "担当",
+      "description": "担当する人（リーダー・運営）"
+    },
+    "taskOption": {
+      "name": "タスク",
+      "description": "対象のタスク"
+    },
+    "helpTaskOption": {
+      "name": "タスク",
+      "description": "どのタスクで止まっているか（任意）"
+    },
+    "userOption": {
+      "name": "ユーザー",
+      "description": "メンバーに追加する人"
+    },
+    "taskUrlOption": {
+      "name": "成果物のリンク",
+      "description": "作ったもののリンク（任意）"
+    },
+    "urlOption": {
+      "name": "url",
+      "description": "成果物のリンク"
+    }
+  },
+  "organizers": "運営",
+  "whereTeam": "{{team}}（{{project}}）",
+  "taskChoice": "{{title}}（{{where}}）",
+  "noScope": "タスクを作れる場所がありません。プロジェクトに参加するか、イベントのチームに入ると作れます。",
+  "manyScopes": "どのチーム・プロジェクトか、「場所」で選んでください。",
+  "notFound": "「タスク」の欄に入力されたタスクが見つかりませんでした。候補から選んでください。",
+  "only": {
+    "complete": "このタスクを完了にできるのは、担当の人・リーダー・運営だけです。",
+    "assign": "タスクの担当を決められるのは、リーダーと運営だけです。",
+    "cancel": "このタスクを取り消せるのは、作った人・リーダー・運営だけです。",
+    "addMember": "メンバーを追加できるのは、リーダーとサーバーの管理者だけです。"
+  },
+  "notMember": "メンバーでないので、ここにはタスクを作れません。",
+  "badDeadline": "「締め切り」の欄に入力された締め切りは、選んだ場所にありません。候補から選んでください。",
+  "notAssignable": "その人はこのチーム（プロジェクト）のメンバーではありません。",
+  "conflict": "ほかの人が先に変更しました。もう一度試してください。",
+  "ended": "このプロジェクトは終了しています。",
+  "created": "タスク「{{title}}」を作成しました。",
+  "createdFor": "タスク「{{title}}」を作成し、<@{{userId}}> さんの担当にしました。",
+  "completed": "「{{title}}」を完了にしました。",
+  "assigned": "「{{title}}」を <@{{userId}}> さんの担当にしました。",
+  "cancelled": "「{{title}}」を取り消しました。",
+  "allDone": "締め切り「{{deadline}}」のタスクはすべて完了しました。",
+  "closeDeadline": "締め切りを完了にする",
+  "submitted": "締め切り「{{deadline}}」に提出しました。\n{{url}}",
+  "resubmitted": "締め切り「{{deadline}}」に提出し直しました。\n{{url}}",
+  "openWeb": "Web で開く",
+  "submitModal": {
+    "title": "成果物を提出",
+    "url": "リンク",
+    "description": "締め切り「{{deadline}}」",
+    "about": "**提出物の説明**\n{{text}}",
+    "placeholder": "https://drive.google.com/..."
+  },
+  "badUrl": "https から始まる URL を入力してください。",
+  "retry": "入力し直す",
+  "cannotSubmit": "提出できるのは、そのチーム（プロジェクト）のメンバーだけです。",
+  "joinToSubmit": "提出できるのはメンバーだけです。ボードの「プロジェクトに参加」を押すと提出できます。",
+  "memberAdded": "<@{{userId}}> さんを「{{project}}」のメンバーに追加しました。",
+  "notOrganizer": "その人は運営ではありません。運営のタスクを担当できるのは、サーバーの管理者と運営ロールの人だけです。",
+  "eventMembers": "イベントでは、`/チーム 入れる` でチームに入れた人を担当にできます。",
+  "listTitle": "### 📝 {{where}} のタスク",
+  "mine": "**自分の担当**\n{{tasks}}",
+  "open": "**未完了のタスク**\n{{tasks}}",
+  "noneMine": "自分の担当はありません。",
+  "noneOpen": "未完了のタスクはありません。",
+  "item": "・{{title}}{{deadline}}{{who}}",
+  "itemDeadline": "　〆 {{title}}",
+  "itemWho": "　<@{{userId}}>",
+  "itemNobody": "　未割り当て",
+  "more": "ほか {{count}} 件は Web のタスクで見られます。",
+  "board": {
+    "heading": "**未完了のタスク（{{count}}件）**\n{{tasks}}",
+    "none": "**未完了のタスク**\nありません。",
+    "submission": "**提出（{{deadline}}）**：{{state}}",
+    "review": {
+      "pending": "提出済み（確認待ち）",
+      "approved": "提出済み（確認済み）",
+      "changes": "修正依頼 🔧 提出し直してください"
+    },
+    "notSubmitted": "未提出",
+    "projectTasks": "-# 未完了のタスク {{open}}件・メンバー {{members}}人",
+    "join": "プロジェクトに参加",
+    "submit": "提出する",
+    "resubmit": "提出し直す",
+    "openWeb": "Web で開く"
+  },
+  "joined": "「{{project}}」に参加しました。`/タスク` でタスクを作ったり、担当したりできます。",
+  "alreadyMember": "すでに「{{project}}」に参加しています。",
+  "deadlineClosed": "締め切り「{{deadline}}」を完了にしました。",
+  "help": {
+    "ask": "ヘルプを依頼",
+    "content": "どこで止まっているか",
+    "modalTask": "タスク「{{title}}」",
+    "heading": "### 🛟 ヘルプの依頼",
+    "headingResolved": "### ✅ 解決済み",
+    "from": "<@{{userId}}> さん",
+    "task": "**タスク：** {{title}}",
+    "resolve": "解決済みにする",
+    "resolvedBy": "-# <@{{userId}}> さんが解決済みにしました",
+    "posting": {
+      "posted": "ヘルプを依頼しました。",
+      "no-permission": "依頼は保存しました。チャンネルに Bot の書き込み権限が無いので、投稿できていません。",
+      "no-channel": "依頼は保存しました。投稿するチャンネルが無いので、投稿できていません。",
+      "failed": "依頼は保存しました。Discord に投稿できていません。"
+    },
+    "exists": "このタスクは、すでにヘルプを依頼しています。",
+    "open": "依頼を開く",
+    "empty": "「どこで止まっているか」を入力してください。",
+    "cannotAsk": "ヘルプを依頼できるのは、そのチーム（プロジェクト）のメンバーだけです。",
+    "cannotResolve": "解決済みにできるのは、そのチーム（プロジェクト）のメンバーと運営だけです。",
+    "taskClosed": "このタスクは、すでに完了か取り消しになっています。",
+    "gone": "この依頼は削除されています。"
+  },
+  "reviewNotice": {
+    "approved": "{{user}} 締め切り「{{deadline}}」の提出を {{reviewer}} さんが確認しました ✅",
+    "changes": "{{user}} 締め切り「{{deadline}}」の提出に、{{reviewer}} さんから修正の依頼です 🔧\n> {{note}}",
+    "open": "提出物を開く"
+  }
+}

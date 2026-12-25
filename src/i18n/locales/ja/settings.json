@@ -1,0 +1,69 @@
+{
+  "features": {
+    "remind": {
+      "label": "🔔 リマインダー",
+      "detail": "/リマインド・/リマインダー一覧"
+    },
+    "later-reply": {
+      "label": "💬 あとで返信する",
+      "detail": "右クリックメニュー"
+    },
+    "key-points": {
+      "label": "📌 要点",
+      "detail": "右クリックの「要点に追加」・/要点"
+    },
+    "deadlines": {
+      "label": "⏳ プロジェクトと締め切り",
+      "detail": "/プロジェクト・/締め切り"
+    },
+    "polls": {
+      "label": "🗓️ 予定合わせ",
+      "detail": "/予定合わせ"
+    },
+    "pomodoro": {
+      "label": "⏱️ ポモドーロ",
+      "detail": "/ポモドーロ"
+    },
+    "events": {
+      "label": "🏁 イベントとチーム",
+      "detail": "/イベント・/チーム"
+    },
+    "tasks": {
+      "label": "📝 タスク",
+      "detail": "/タスク"
+    },
+    "change-notices": {
+      "label": "📣 変更のお知らせ",
+      "detail": "締め切り・タスクの担当・提出の変更をチャンネルに投稿"
+    }
+  },
+  "scope": {
+    "channel": "このチャンネル",
+    "category": "このカテゴリ",
+    "guild": "サーバー全体"
+  },
+  "source": {
+    "channel": "このチャンネルで設定",
+    "category": "カテゴリの設定",
+    "guild": "サーバー全体の設定",
+    "default": "既定値"
+  },
+  "on": "オン",
+  "off": "オフ",
+  "title": "### ⚙️ ソーダの設定",
+  "scopeOption": "適用範囲：{{scope}}",
+  "featureLine": "**{{label}}**　{{state}}\n-# {{detail}} ・ {{source}}{{differs}}",
+  "differsHere": " ・ このチャンネルでは{{state}}（{{source}}）",
+  "turnOff": "オフにする",
+  "turnOn": "オンにする",
+  "reset": "既定値に戻す",
+  "noteOrder": "チャンネル → カテゴリ → サーバー全体 の順に優先されます",
+  "noteButtonsStay": "オフにしても、送信済みのお知らせやボタンは引き続き使えます",
+  "noteGuildPermission": "サーバー全体の設定を変更できるのは、サーバーの管理権限がある人です",
+  "noteChannelPermission": "設定を変更できるのは、チャンネルの管理権限がある人です",
+  "openInGuild": "設定を開けるのは、サーバーのチャンネルの中だけです。",
+  "noPermission": "この範囲の設定を変更する権限がありません。",
+  "timeZoneLine": "**🕒 タイムゾーン**　{{zone}}\n-# 「明日の15時」のような日時は、このタイムゾーンで読み取ります",
+  "timeZonePlaceholder": "タイムゾーンを選ぶ…",
+  "timeZoneChanged": "タイムゾーンを {{zone}} にしました。"
+}

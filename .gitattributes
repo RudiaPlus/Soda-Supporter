@@ -1,0 +1,5 @@
+# 改行コードは LF に統一する。Windows の autocrlf で CRLF になると、Biome の整形チェックが差分を出すため
+* text=auto eol=lf
+
+# bat は cmd が読むので CRLF にする（LF だと goto やラベルが崩れることがある）
+*.bat text eol=crlf

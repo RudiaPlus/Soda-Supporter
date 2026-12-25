@@ -1,0 +1,5699 @@
+/*
+ * ソーダのダッシュボード
+ * 白基調のソーダ色。色数を抑え、グラデーションは使わない（docs/design.md）
+ * 色はここのトークンだけを使う。ダークの色は、すぐ下の [data-theme="dark"] でトークンの値だけを替える
+ */
+:root {
+  color-scheme: light;
+  --soda: #2fb5de;
+  --soda-deep: #16799c;
+  /* グラフの線。--soda-deep は彩度が足りず灰色に読めたので、検査（dataviz の validator）を通した青にする */
+  --series: #1e88b4;
+  --soda-wash: #e6f6fb;
+  /* 入れたばかりの行と欄。--soda-wash では白い欄との差が小さく、変わったことに気付けなかった */
+  --soda-landed: #bfe7f4;
+  --surface: #ffffff;
+  --surface-2: #f3fafc;
+  /* 白い欄と並ぶ、広い面の地（プロジェクトの中身・ホームの右）。--surface-2 では白との差が小さく、分かれて見えなかった */
+  --pane: #ebf4f7;
+  /* --pane の上の控えめな字と線。白の上と同じ色では薄くて読めない（字は 4.5:1 以上にする） */
+  --pane-muted: #586870;
+  --pane-line: #cbdce3;
+  --pane-hover: #dfeef3;
+  /* 枠のあるボタンに乗せたときの地 */
+  --hover: var(--surface-2);
+  --ink: #1f2d33;
+  --ink-2: #4a5a61;
+  --muted: #65747b;
+  --line: #dce8ed;
+  --line-strong: #c4d5dc;
+  --lemon: #f2cf4a;
+  --lemon-wash: #fdf6d8;
+  --lemon-ink: #6b5200;
+  --off: #eef2f4;
+  /* 読み込んでいる間の枠。白の上でも --pane の上でも見える、線より薄い色 */
+  --loading: rgb(31 45 51 / 7%);
+  --radius: 10px;
+  /* スクロールしても上に残す見出しと絞り込み */
+  --keep: sticky;
+  --radius-sm: 6px;
+  /* ソーダの泡と水面の光。ダークでも白いまま。後ろの面の色に合わせると、黒い泡になる */
+  --fizz: #ffffff;
+  /* 色の続き。ボタンの上の白い字、濃いボタンを押す前、スイッチのオフ、消すなどの重い操作 */
+  --on-soda: #ffffff;
+  --soda-deeper: #11667f;
+  --switch-off: #e8eef0;
+  --switch-off-ink: #7d8d94;
+  --danger: #a3341f;
+  --danger-deeper: #8a2a18;
+
+  /*
+   * 文字の大きさ。新しく書くときは、ここから選ぶ
+   * 本文は 15px。表やメモのような細かい所は 13px（いちばん多い）
+   */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-body: 15px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 22px;
+  --text-3xl: 26px;
+
+  /*
+   * 余白（gap・padding・margin）。名前の数字 ×4px が大きさ（0_5 は 2px、3_5 は 14px）
+   * ここに無い値（13px・22px・負の値など）は、隣の部品や線の位置に合わせて決めた所なので、そのまま残す
+   */
+  --space-0_5: 2px;
+  --space-1: 4px;
+  --space-1_5: 6px;
+  --space-2: 8px;
+  --space-2_5: 10px;
+  --space-3: 12px;
+  --space-3_5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* 部品の大きさ。ボタン・入力欄の高さをそろえ、横に並べたときに段がつかないようにする */
+  --control-h: 36px;
+  --icon-button: 34px;
+  --icon-button-sm: 30px;
+  --icon-button-xs: 28px;
+  --switch-w: 40px;
+  --switch-h: 22px;
+  --switch-knob: 16px;
+  --menu-min-w: 180px;
+  --popover-shadow: 0 6px 20px rgb(31 45 51 / 12%);
+  --chart-shadow: 0 4px 12px rgb(31 45 51 / 10%);
+  --sheet-shadow: 0 -4px 16px rgb(0 0 0 / 12%);
+  /* シートと確認の後ろを暗くする幕 */
+  --veil: rgb(15 40 50 / 32%);
+  --focus-ring: 2px solid var(--soda-deep);
+
+  /*
+   * 動き。時間と緩急はここから選ぶ（docs/design.md の「動き」）
+   * 動きを減らす設定の人には、この下で時間を 0 にする。部品ごとに書くと漏れるため
+   */
+  --motion-fast: 120ms;
+  /* 中身（行・欄）が動くとき。読む・押すのを待たせないよう、ほかより短くする */
+  --motion-content: 130ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  /*
+   * Noto Sans JP をアプリに入れて使う（main.tsx）。OS ごとに字の幅が変わり、列の幅や折り返しがずれたため
+   * 外のサーバーから読まないので、手元だけで動かしても同じ見た目になる
+   */
+  font-family: "Noto Sans JP Variable", "Noto Sans JP", system-ui, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+/*
+ * ダークの色。data-theme は public/theme.js が付ける
+ * 面は、手前にあるものほど明るくする（地 → 欄 → 乗せたとき）。暗い地では影が見えず、重なりが伝わらないため
+ * 濃いソーダ色と赤は明るくし、その上の字を暗くする。ライトの濃い色のままでは、暗い面の上の字が読めない
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --soda-deep: #5cc6e8;
+  --series: #3a9fcb;
+  --soda-wash: #17394a;
+  --soda-landed: #1f5468;
+  --surface: #18242a;
+  --surface-2: #111b20;
+  --pane: #0e171b;
+  --pane-muted: #8fa2aa;
+  --pane-line: #2a3a42;
+  --pane-hover: #22323a;
+  --hover: #22323a;
+  --ink: #e6eff2;
+  --ink-2: #b4c4cb;
+  --muted: #8fa2aa;
+  --line: #2a3a42;
+  --line-strong: #3d515a;
+  --lemon-wash: #3a3112;
+  --lemon-ink: #f2d978;
+  --off: #25343c;
+  --loading: rgb(230 239 242 / 9%);
+  --on-soda: #0d2630;
+  --soda-deeper: #86d6ef;
+  --switch-off: #22313a;
+  --switch-off-ink: #7d9099;
+  --danger: #f0907c;
+  --danger-deeper: #f5ab9b;
+  --popover-shadow: 0 6px 20px rgb(0 0 0 / 50%);
+  --chart-shadow: 0 4px 12px rgb(0 0 0 / 45%);
+  --sheet-shadow: 0 -4px 16px rgb(0 0 0 / 50%);
+  --veil: rgb(0 0 0 / 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-content: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}
+
+/* 横向きのスマホのように低い画面では、残すと中身がほとんど見えなくなるので流す */
+@media (max-height: 480px) {
+  :root {
+    --keep: static;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-2);
+}
+
+a {
+  color: var(--soda-deep);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/*
+ * 日付・残り時間・件数。途中で折り返さず、数字の幅をそろえる
+ * 数字ごとに幅が違うと、行ごとに列の位置がずれ、数え直すたびに字が揺れるため
+ */
+.when,
+.next-when,
+.badge,
+.task-count,
+.team-count,
+.submission-body,
+.chart-tooltip,
+.overview-table .num,
+.pomodoro-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.when,
+.badge,
+.task-count,
+.team-count,
+.chart-tooltip {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- 枠組み --- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2_5) var(--space-6);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.soda-mark {
+  flex: none;
+}
+
+.home-head .brand {
+  font-size: var(--text-2xl);
+  line-height: 1.3;
+}
+
+/* どのタブかは下のメニューで分かるので、狭い画面では「ホーム」の文字をロゴに替える。読み上げには見出しを残す */
+@media (max-width: 899.98px) {
+  .home-head h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-2);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--soda-wash);
+}
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+/* 囲むのは、1つの物として選ぶ・動かすものか、ページに重ねて出すものだけ（docs/design.md の「カードにするとき」） */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* 中身（タイムゾーンの選択欄など）が広くても、画面の幅を超えて広がらないようにする */
+.stack > * {
+  min-width: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+h3 {
+  font-size: var(--text-body);
+}
+
+.lead {
+  color: var(--ink-2);
+  margin: var(--space-1_5) 0 0;
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+
+/* --- ボタン --- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  min-height: var(--control-h);
+  padding: var(--space-1_5) var(--space-3_5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button.primary {
+  background: var(--soda-deep);
+  border-color: var(--soda-deep);
+  color: var(--on-soda);
+}
+
+.button.primary:hover {
+  background: var(--soda-deeper);
+}
+
+/* 消すなど、元に戻せない操作を進めるボタン。確認の画面でだけ使う */
+.button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-soda);
+}
+
+.button.danger:hover {
+  background: var(--danger-deeper);
+}
+
+/*
+ * 控えめのボタン。よそへ開く（ボードを開く・カレンダーに追加）のように、毎回は押さないもの
+ * 枠のあるボタンが並ぶと、どれも同じ強さに見えたため、枠を外して字だけにする
+ * 字は本文と違う色にする。同じ色だと、隣の説明の字と見分けがつかず、押せると分からなかった
+ */
+.button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--soda-deep);
+}
+
+.button.quiet:hover:not(:disabled) {
+  background: var(--soda-wash);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- ログイン前 --- */
+
+.welcome {
+  max-width: 520px;
+  margin: 64px auto;
+  text-align: left;
+}
+
+.welcome .button {
+  margin-top: var(--space-5);
+}
+
+.welcome-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.welcome pre {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  overflow-x: auto;
+  font-size: var(--text-md);
+}
+
+/* --- サーバーの選択とタブ --- */
+
+.guild-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.guild-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  padding: var(--space-3_5);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+}
+
+.guild-button:hover {
+  border-color: var(--soda);
+}
+
+.guild-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.page-head h1 {
+  margin-right: auto;
+}
+
+.page-head .page-back {
+  display: none;
+}
+
+/*
+ * 狭い画面のページのヘッダー。どのタブでも高さと位置をそろえ、切り替えたときに題名が上下しないようにする
+ * プロジェクトの中身のヘッダー（.view-head）と同じく、上に残し、地を左右に少し外まで敷く
+ */
+@media (max-width: 899.98px) {
+  /* 残したヘッダーの高さ。下に貼り付けるもの（機能の表の見出し）が隠れないようにする */
+  .stack:has(> .page-bar) {
+    --page-bar: 56px;
+  }
+
+  .page-bar {
+    position: var(--keep);
+    top: 0;
+    z-index: 5;
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+    min-height: 56px;
+    margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
+    padding: 0 var(--space-2);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  /* grid のままだと、貼り付けたものが自分の行の外へ出られず残らない */
+  :is(.stack, .menu-page):has(> .page-bar) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 一覧では検索と絞り込みのほうを残す（.pick-tools）。両方残すと、小さいスマホで中身の見える高さが足りない */
+  .projects-list .page-head.page-bar {
+    position: static;
+    margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
+  }
+
+  .page-head .page-back {
+    display: inline-grid;
+  }
+
+  html:has(.page-bar) {
+    scroll-padding-top: 72px;
+  }
+}
+
+/* 低い画面ではヘッダーを流す（--keep）ので、その分も空けない */
+@media (max-width: 899.98px) and (max-height: 480px) {
+  .stack:has(> .page-bar) {
+    --page-bar: 0px;
+  }
+}
+
+/*
+ * 選んだ項目の印（ui/SlideMark.tsx）。滑っている間にほかの項目の字へ重ならないよう、入れ物の地と字の間に敷く
+ * 項目のほうに z-index を付けると、その項目の中に閉じて、隣の字の上を通ってしまう
+ */
+.tabs,
+.side,
+.scopes,
+.view-tabs {
+  isolation: isolate;
+}
+
+.tab,
+.side-item,
+.scope,
+.view-tab {
+  position: relative;
+  transition: color var(--motion-fast) var(--ease-out);
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+[aria-selected="true"] > .mark,
+[aria-current] > .mark,
+[data-selected] > .mark {
+  display: block;
+}
+
+/* 見出しの下の線。項目の透明な線に重ねる */
+.tab > .mark,
+.view-tab > .mark {
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--soda-deep);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-5);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  padding: var(--space-2_5) var(--space-3_5);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  margin-bottom: -1px;
+  /* 「ポモドー」「ロ」のように、名前の途中で折り返さないようにする */
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/*
+ * スマホの幅では、タブを画面の下に並べる（親指が届くように）
+ * アイコンの下に名前を置く。名前だけ・アイコンだけより見分けやすいため
+ */
+@media (max-width: 480px) {
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: none;
+  }
+
+  .tab {
+    flex-direction: column;
+    gap: var(--space-0_5);
+    padding: var(--space-2) var(--space-0_5) var(--space-1_5);
+    margin: 0;
+    font-size: var(--text-xs);
+    border-bottom: none;
+    border-top: 2px solid transparent;
+  }
+
+  .tab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tab[aria-selected="true"] {
+    color: var(--soda-deep);
+  }
+
+  .tab > .mark {
+    inset: -2px 0 auto;
+  }
+}
+
+/* 足す・作るなどの、押してほしいボタン。primary ほど強くせず、輪郭と字をソーダの色にする */
+.button.outline {
+  border-color: var(--soda-deep);
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.button.outline:hover:not(:disabled) {
+  background: var(--soda-wash);
+}
+
+/* 締め切りの日時。年・月・日・時・分の欄を1つの入力欄のように並べる */
+/*
+ * 欄の幅は中の数字から決まるので、狭い画面や文字を大きくした端末では、親からはみ出していた
+ * 親より広くならないようにし、入りきらないときは時刻を2行目に回す
+ */
+.datetime {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  gap: var(--space-0_5) var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-0_5) 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.datetime:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.dt-group,
+.dt-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0_5);
+  white-space: nowrap;
+}
+
+.dt-input {
+  display: inline-flex;
+  align-items: center;
+}
+
+/*
+ * 年・月・日・時・分の1つずつ。数字の桁の分だけの幅で、数字の幅をそろえる
+ * 空のときは「年」「月」などが薄い字で出る（React Aria が言語に合わせて出す）
+ */
+.dt-segment {
+  padding: var(--space-1) 1px;
+  border-radius: 4px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.dt-segment[data-type="literal"] {
+  padding: 0 1px;
+  color: var(--muted);
+}
+
+.dt-segment[data-placeholder] {
+  color: var(--muted);
+}
+
+.dt-segment[data-focused] {
+  background: var(--soda-wash);
+  color: var(--ink);
+}
+
+.dt-weekday {
+  min-width: 2.6em;
+  font-size: var(--text-md);
+}
+
+/* カレンダー。日付の欄の下に開く */
+.dt-popover {
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--popover-shadow);
+}
+
+.dt-dialog {
+  outline: none;
+}
+
+.dt-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.dt-calendar-title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.dt-calendar-grid {
+  border-collapse: collapse;
+}
+
+.dt-calendar-grid th {
+  padding-bottom: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.dt-day {
+  display: grid;
+  place-items: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+
+.dt-day[data-outside-month] {
+  display: none;
+}
+
+.dt-day[data-hovered] {
+  background: var(--surface-2);
+}
+
+.dt-day[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.dt-day[data-selected] {
+  background: var(--soda-deep);
+  color: var(--on-soda);
+  font-weight: 700;
+}
+
+.dt-day[data-unavailable],
+.dt-day[data-disabled] {
+  color: var(--line-strong);
+  cursor: default;
+}
+
+/* --- イベント --- */
+
+.input {
+  min-height: var(--control-h);
+  padding: var(--space-1_5) var(--space-2_5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  min-width: 0;
+}
+
+/*
+ * 名前で絞る欄（ui/SearchField.tsx）。虫眼鏡を左に、消すボタンを右に、欄の中へ重ねる
+ * 消すボタンは空のときは出さない（押しても何も起きないため）
+ */
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--space-2_5);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding-left: calc(var(--space-2_5) + var(--space-4) + var(--space-2));
+  padding-right: var(--icon-button);
+}
+
+/* ブラウザの「×」は消す。自前の消すボタンと二重になるため */
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 1px;
+  width: var(--icon-button-sm);
+  height: var(--icon-button-sm);
+}
+
+.search-field[data-empty] .search-clear {
+  display: none;
+}
+
+.search-empty {
+  margin: var(--space-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* 割り振りの上。左の「決まっていない人」と右のチームの両方を絞るので、2つの上に置く */
+.assign-search {
+  margin-top: var(--space-4);
+}
+
+/* シートと右の欄の中では、幅いっぱいに */
+.sheet-search,
+.people-search {
+  max-width: none;
+}
+
+.sheet-search {
+  margin-bottom: var(--space-2);
+}
+
+.people-search {
+  margin-top: var(--space-2);
+}
+
+/*
+ * 割り振り。左に「チームが決まっていない人」、右にチーム
+ * 左はスクロールしても見えるよう貼り付け、下のほうのチームへもドラッグできるようにする
+ */
+.assign {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.assign > .event-section {
+  margin-top: 0;
+}
+
+.pool {
+  position: sticky;
+  top: calc(var(--view-head, 0px) + var(--place-head, 0px) + var(--space-3));
+  max-height: calc(100vh - var(--view-head, 0px) - var(--place-head, 0px) - var(--space-6));
+  overflow: auto;
+  padding: var(--space-3);
+  /* ドラッグのあいだの「ここにドロップ」が、下の名前に重ならないだけ空ける */
+  padding-bottom: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+@container detail (max-width: 700px) {
+  .assign {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 縦に並ぶときは貼り付けない（チームの欄が隠れるため） */
+  .pool {
+    position: relative;
+    top: auto;
+    max-height: none;
+  }
+}
+
+/* 名前の並び。チームのカードの中では1人1行にして、縦に伸ばす */
+.people {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pool .people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0_5);
+  min-width: 0;
+}
+
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2_5) var(--space-1) var(--space-1_5);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-base);
+  cursor: grab;
+  text-align: left;
+}
+
+.person-chip:active {
+  cursor: grabbing;
+}
+
+.person-chip.still {
+  padding: var(--space-1) var(--space-2_5);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.person-chip .grip {
+  flex: none;
+  color: var(--muted);
+}
+
+.person-name {
+  overflow-wrap: anywhere;
+}
+
+.team-card .person-chip {
+  flex: 1 1 auto;
+  border-radius: var(--radius-sm);
+  border-color: var(--line);
+}
+
+.person.picked .person-chip {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+/* リーダーの王冠。星はお気に入りに使うので分ける。リーダーでない人は薄く、押すとリーダーになる */
+.leader-toggle {
+  flex: none;
+  width: var(--icon-button-sm);
+  height: var(--icon-button-sm);
+  color: var(--line-strong);
+}
+
+.leader-toggle:hover {
+  color: var(--soda-deep);
+}
+
+.leader-toggle.on {
+  color: var(--soda-deep);
+}
+
+.leader-toggle.on svg {
+  fill: var(--soda-deep);
+}
+
+/* 案内を重ねる土台。.pool は sticky なので、ここで relative にすると貼り付く位置の分だけ下へずれる */
+.can-drop:not(.pool) {
+  position: relative;
+}
+
+/* 入れられるところは点線で囲む */
+.can-drop {
+  outline: 2px dashed var(--soda-deep);
+  outline-offset: -2px;
+}
+
+/* マウスに付いてくる名前の札（drag-assign.tsx の startDrag）。画面には見せず、絵にするためだけに置く */
+.drag-ghost {
+  position: fixed;
+  top: -200px;
+  left: 0;
+  max-width: 240px;
+  padding: var(--space-1) var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--soda-deep);
+  border-radius: 999px;
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * ドラッグのあいだの案内（drag-assign.tsx の DropCue）。欄の大きさを変えないよう、上に重ねる
+ * 中の名前や件数を隠さないよう、下の縁の線に重ねる
+ * 指しているものを邪魔しないよう、この字の上でも下の欄に落としたことにする
+ */
+.drop-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0_5) var(--space-2);
+  border-radius: 999px;
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+/* いま放すと入る先。ほかの欄とひと目で見分けられるよう、欄ごと濃く塗る */
+.drop-cue.over {
+  inset: 0;
+  justify-content: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: inherit;
+  background: var(--soda-deep);
+  color: var(--on-soda);
+  font-size: var(--text-base);
+  text-align: center;
+  white-space: normal;
+  transform: none;
+}
+
+/* .pool は中でスクロールするので、外へはみ出すと切れる */
+.pool > .drop-cue:not(.over) {
+  bottom: var(--space-1);
+  transform: translateX(-50%);
+}
+
+/* 入れたばかりのものと入れた先。どこへ入ったかが分かるよう、少しのあいだ色を付ける。チームは欄が大きいので、入った人だけにする */
+.landed:is(.task-item, .task-person),
+.person.landed .person-chip {
+  animation: landed 1600ms ease-out;
+}
+
+@keyframes landed {
+  0%,
+  40% {
+    background: var(--soda-landed);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landed:is(.task-item, .task-person),
+  .person.landed .person-chip {
+    animation-timing-function: step-end;
+  }
+}
+
+.put-here {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border: 1px dashed var(--soda-deep);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--soda-deep);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.put-here:hover {
+  background: var(--soda-wash);
+}
+
+.event-section {
+  margin-top: var(--space-4);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1_5) var(--space-2_5);
+  margin-bottom: var(--space-2_5);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-2_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2_5) var(--space-3);
+  background: var(--surface-2);
+}
+
+/* 高さを取るのはドラッグで落としやすくするため。シートで割り振る幅では要らない */
+@container detail (max-width: 700px) {
+  .team-card {
+    min-height: 0;
+  }
+}
+
+.team-empty {
+  margin: var(--space-2) 0 0;
+}
+
+.team-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1) var(--space-2);
+}
+
+.team-title {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  min-height: 30px;
+}
+
+.team-head h3 {
+  overflow-wrap: anywhere;
+}
+
+.team-count {
+  color: var(--muted);
+  font-size: var(--text-md);
+  white-space: nowrap;
+}
+
+.team-count.full {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.team-actions {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.team-actions .icon-button {
+  width: var(--icon-button-sm);
+  height: var(--icon-button-sm);
+}
+
+.leader-mark {
+  color: var(--soda-deep);
+  fill: var(--soda-deep);
+}
+
+.team-sync {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+.team-panel {
+  padding-top: var(--space-2);
+}
+
+.team-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* 追加の欄では横に並べ、チームのカードの中やスマホでは縦に積む */
+.team-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+
+.team-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1_5);
+}
+
+/* 追加する行と、押すと下に開く欄。チームのカードと同じ地に入れて、どこまでが1つの欄か分かるようにする */
+.team-add {
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.team-add > .task-add {
+  padding-inline: var(--space-3);
+  border-radius: inherit;
+}
+
+.team-add-form {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.places-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* --- 機能のオン・オフの表 --- */
+
+/*
+ * 表の中だけをスクロールさせず、ページ全体をスクロールさせる。見出しの行は画面の上に貼り付ける
+ * 枠の中にスクロールバーがあると、ページのスクロールと二重になって分かりにくかった
+ * 貼り付けが効くよう、ここより外側に overflow を付けない
+ */
+.matrix {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--space-2) var(--space-1_5);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/*
+ * 重なりの順（下から）: セルの中身 → 左端の範囲の列(1) → 見出しの行(3) → 左上の角(4)
+ * スイッチは ◆ を置くために position を持つので、見出しに z-index が無いとスクロールしたときにスイッチが上に出る
+ */
+.matrix thead th {
+  position: sticky;
+  top: var(--page-bar, 0px);
+  z-index: 3;
+  background: var(--surface);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/*
+ * 見出しは押すと機能の説明が開くボタン。点線の下線で、押すと何か出ることを示す
+ * 表の文字と同じ見た目にし、ボタンの枠は付けない
+ */
+.feature-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline dotted var(--line-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.feature-head[data-hovered],
+.feature-head[aria-expanded="true"] {
+  color: var(--soda-deep);
+  text-decoration-color: currentColor;
+}
+
+.matrix td,
+.matrix thead th:not(:first-child) {
+  text-align: center;
+}
+
+/* 機能名はアイコンの下に置き、長い名前だけ折り返す。横に並べると、いちばん広い画面でも機能の数だけの幅が足りない */
+.matrix thead th .feature-head {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-0_5);
+  line-break: strict;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.matrix tbody tr:last-child td,
+.matrix tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.matrix .scope-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.matrix tr.level-guild th,
+.matrix tr.level-category th {
+  font-weight: 600;
+}
+
+.matrix tr.level-guild {
+  background: var(--surface-2);
+}
+
+.matrix tr.level-channel .scope-name {
+  padding-left: 22px;
+  color: var(--ink-2);
+}
+
+.matrix tr.group-label th {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 400;
+  padding-top: var(--space-3_5);
+}
+
+/*
+ * 1つのセル = 1つのスイッチ。1回押せば切り替わる
+ * オンは右に寄った濃いソーダ色、オフは左に寄った灰色。色が分からなくてもつまみの位置で読める
+ * 灰色の枠と灰色のつまみは、白地で 3:1 以上のコントラストがある色にしている
+ */
+.switch-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  /* 印の有無でスイッチの位置がずれないよう、印の分の幅を常に取っておく */
+  padding-right: 13px;
+  position: relative;
+}
+
+/* 押せる範囲。名前を右に並べるときは、名前を押しても切り替わる */
+.switch-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--switch-off-ink);
+  background: var(--switch-off);
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: 50%;
+  background: var(--switch-off-ink);
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.switch-field[data-selected] .switch {
+  border-color: var(--soda-deep);
+  background: var(--soda-deep);
+}
+
+.switch-field[data-selected] .switch-knob {
+  background: var(--on-soda);
+  transform: translateX(calc(var(--switch-w) - var(--switch-knob) - 6px));
+}
+
+.switch-field[data-hovered] .switch {
+  box-shadow: 0 0 0 3px var(--soda-wash);
+}
+
+/* 中のチェックボックスは隠れているので、フォーカスの輪は見た目のスイッチに描く */
+.switch-field[data-focus-visible] .switch {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.switch-field[data-disabled] {
+  cursor: not-allowed;
+}
+
+.switch-field[data-disabled] .switch {
+  opacity: 0.45;
+}
+
+.switch-hint {
+  display: inline-flex;
+}
+
+/*
+ * 既定値に従っているだけのスイッチ（機能の表）。点線の枠と淡い地で、変えたもの（塗りつぶし）と見分ける
+ * オン・オフはつまみの位置で読めるので、薄くしても色だけに頼らない
+ */
+.switch-field.follows .switch {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+.switch-field.follows[data-selected] .switch {
+  border-color: var(--soda);
+  background: var(--soda-wash);
+}
+
+.switch-field.follows[data-selected] .switch-knob {
+  background: var(--soda);
+}
+
+/* 既定値と違う設定の印 */
+.differs-mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  /* スイッチのつまみは丸いので、丸い点だと見分けにくい。四角を45度回してひし形（◆）にする */
+  transform: rotate(45deg);
+  /* レモン色は「注意・締め切り間近」に取っておくので、ソーダの濃い青にする。白地で 3:1 以上ある */
+  background: var(--soda-deep);
+}
+
+.switch-cell .differs-mark {
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  margin-top: -3.5px;
+}
+
+/* 変えられない行では、スイッチと一緒に印も薄くする */
+.switch-cell:has([data-disabled]) .differs-mark {
+  opacity: 0.45;
+}
+
+.row-lock {
+  color: var(--muted);
+  flex: none;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.status {
+  min-height: 1.6em;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+/* --- プロジェクト --- */
+
+/* 選んだものの名前。ページの中でいちばん大きくし、押すと操作の一覧が開く */
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.project-head h2 {
+  min-width: 0;
+  font-size: var(--text-3xl);
+  overflow-wrap: anywhere;
+}
+
+/* 押す前から名前の左端が下の見出しとそろうよう、余白の分だけ左へずらす */
+.title-menu {
+  display: inline-block;
+  max-width: calc(100% + var(--space-2));
+  margin-left: calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title-menu.plain {
+  cursor: inherit;
+}
+
+.title-menu[data-hovered],
+.title-menu[aria-expanded="true"] {
+  background: var(--soda-wash);
+}
+
+/* 名前が2行になっても、V 字は最後の字のすぐ後ろに続ける。横に並べると、右端に離れて名前と結び付かなかった */
+.title-menu-mark {
+  margin-left: var(--space-1_5);
+  vertical-align: -2px;
+  color: var(--soda-deep);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0_5) var(--space-2_5);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  white-space: nowrap;
+}
+
+.badge.ended {
+  background: var(--off);
+  color: var(--muted);
+}
+
+.badge.waiting {
+  background: var(--off);
+  color: var(--ink-2);
+}
+
+/* まだ何も無いもの（未提出）。塗ってある印と違って、空だと分かるようにする */
+.badge.blank {
+  padding-block: 1px;
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--ink-2);
+}
+
+.badge.soon,
+.badge.overdue {
+  background: var(--lemon-wash);
+  color: var(--lemon-ink);
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-areas: "list next";
+  align-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+/* カードの下の要点。メモが元の発言へのリンク */
+.key-points {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.key-points-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.key-points-head .task-count {
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.key-point-list {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* 行の間は中身の側で空ける。並びの側で空けると、開く前にその分だけ跳ぶ（ui/Reveal.tsx） */
+.key-point-list li + li .key-point {
+  padding-top: var(--space-1);
+}
+
+.key-point {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-0_5) var(--space-2_5);
+}
+
+.key-point-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--soda-deep);
+}
+
+.key-point-list a svg {
+  margin-left: var(--space-1);
+  vertical-align: -1px;
+}
+
+.key-point-list .when {
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.project-body.single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "list";
+}
+
+.next-area {
+  grid-area: next;
+}
+
+.list-area {
+  grid-area: list;
+}
+
+.list-area > .deadlines,
+.list-area > .note {
+  margin-top: 0;
+}
+
+/* 右の次の締め切りは大きく。名前・日時を上に、グラスを下に置く */
+.next-area .next {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}
+
+.next-area .next-when {
+  justify-content: center;
+}
+
+.next-area .next-title {
+  font-size: var(--text-2xl);
+}
+
+.next-area .glass svg {
+  width: 88px;
+  height: auto;
+}
+
+/* 倒れたグラスは横長の絵なので、幅をそろえると小さく見えた。立っているときと同じ倍率（2倍）にする */
+.next-area .glass.spilled svg {
+  width: 160px;
+}
+
+@container detail (max-width: 700px) {
+  .project-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "next" "list";
+  }
+
+  .next-area .next {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    padding: var(--space-4);
+  }
+
+  .next-area .next-title {
+    font-size: var(--text-lg);
+  }
+
+  .next-area .next-when {
+    justify-content: flex-start;
+  }
+
+  .next-area .glass svg,
+  .next-area .glass.spilled svg {
+    width: auto;
+  }
+}
+
+.next {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  /* カードの中の枠は線にせず、薄い背景で分ける。枠の中に枠があると線が重く見えたため */
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--soda-wash);
+}
+
+.next.soon,
+.next.overdue {
+  background: var(--lemon-wash);
+}
+
+.next-label {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.next-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin: var(--space-0_5) 0;
+}
+
+/* 日時と「あと○日」。入りきらないときは「あと○日」ごと次の行へ送る */
+.next-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  color: var(--ink-2);
+}
+
+.next-when > span {
+  white-space: nowrap;
+}
+
+/*
+ * 炭酸ゲージ。Discord では絵文字の泡、Web ではソーダのグラスで描く
+ * ソーダの色は変えない。急ぎはグラスが倒れてこぼれる形で伝える（SodaGlass.tsx）
+ * 水は明るいソーダ色、縁は濃いソーダ色、水面は白く光る2つの波（Water.tsx）
+ */
+/* グラスは押すと意味が開くボタン。ボタンの枠や地の色は付けず、絵のまま見せる */
+.glass {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.glass svg {
+  display: block;
+}
+
+.glass-inside {
+  fill: var(--surface);
+}
+
+.glass-liquid {
+  fill: var(--soda);
+}
+
+/* 水面の2つの波。グラスとトマトで使う（Water.tsx） */
+.water {
+  fill: var(--soda);
+}
+
+.water.back {
+  opacity: 0.6;
+}
+
+.water-glow,
+.water-shine {
+  fill: none;
+  stroke: var(--fizz);
+}
+
+/* 線のまわりのにじみ。ぼかしは動かすたびに描き直しが重いので、薄くて太い線を重ねる */
+.water-glow {
+  stroke-width: 2.6;
+  opacity: 0.3;
+}
+
+.water-shine {
+  stroke-width: 1;
+}
+
+/* 2つの波は向きも速さも変える。そろえると、1つの模様が流れているように見えるため。どちらも泡よりゆっくり動かす */
+.wave {
+  animation: wave-drift linear infinite;
+}
+
+.wave.back {
+  animation-duration: 11s;
+}
+
+.wave.front {
+  animation-duration: 6.5s;
+  animation-direction: reverse;
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(var(--wave));
+  }
+}
+
+.glass-edge {
+  fill: none;
+  stroke: var(--soda-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glass-bubble {
+  fill: var(--fizz);
+  opacity: 0.9;
+  animation: fizz-rise 2.4s ease-in infinite;
+}
+
+@keyframes fizz-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(var(--rise));
+    opacity: 0;
+  }
+}
+
+.glass-bubble.still {
+  animation: none;
+  opacity: 0.8;
+}
+
+/* 倒れる途中のグラスが、絵の枠で切れないようにする */
+.glass.spilled svg {
+  overflow: visible;
+}
+
+/*
+ * 倒れたグラス。開いたときに、立っていたグラスが底の角を軸に倒れ、そのあと水たまりが広がる
+ * SVG の中の transform-origin は viewBox の座標で書く
+ */
+.glass.spilled .fall {
+  transform-origin: 6px 39.6px;
+  animation: glass-fall 520ms cubic-bezier(0.55, 0, 0.75, 0.3) both;
+}
+
+.glass.spilled .spill {
+  transform-origin: 62px 46px;
+  animation: puddle-spread 420ms ease-out 480ms both;
+}
+
+.glass.spilled .drip {
+  animation: drip 1.6s ease-in 900ms infinite both;
+}
+
+@keyframes glass-fall {
+  0% {
+    transform: rotate(-90deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes puddle-spread {
+  from {
+    transform: scale(0.2, 0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+/* 画面の外にあるあいだは止める（pause-offscreen.ts） */
+[data-offscreen] * {
+  /* biome-ignore lint/complexity/noImportantStyles: それぞれの絵の animation の一括指定が running に戻すので、強く指定しないと負ける */
+  animation-play-state: paused !important;
+}
+
+/* 動きを止めている人には、止まった絵だけを見せる（泡の数・倒れた形はそのまま読める） */
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .glass-bubble,
+  .glass.spilled .fall,
+  .glass.spilled .spill {
+    animation: none;
+  }
+
+  .glass.spilled .drip {
+    display: none;
+  }
+}
+
+.glass-text {
+  font-size: var(--text-md);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.deadlines {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.deadlines li {
+  border-top: 1px solid var(--line);
+}
+
+.deadline-row {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font-size: var(--text-base);
+}
+
+.deadline-panel {
+  padding-bottom: var(--space-3);
+}
+
+.deadlines .when {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.deadline-row.done .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.calendar-copy {
+  display: flex;
+  gap: var(--space-1_5);
+  margin-top: var(--space-3);
+}
+
+.calendar-copy input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--space-1_5) var(--space-2_5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--text-md);
+}
+
+.calendar-panel .note {
+  margin: var(--space-2) 0 0;
+}
+
+/* 知らせることが無いあいだは場所を取らない */
+.calendar-panel .status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.warning {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2_5) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--lemon-wash);
+  color: var(--lemon-ink);
+  font-size: var(--text-md);
+}
+
+.warning svg {
+  flex: none;
+  margin-top: var(--space-0_5);
+}
+
+.warning p {
+  margin: 0;
+}
+
+.warning a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* アイコンだけのボタン。意味はアイコンと aria-label・title で伝える */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  flex: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--hover);
+}
+
+.icon-button.quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--soda-deep);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.empty {
+  color: var(--muted);
+  padding: var(--space-6) 0;
+}
+
+/* --- 作る・変える --- */
+
+/* 見出しの右のボタン（チームを確定する など） */
+.section-action {
+  margin-left: auto;
+}
+
+/* 確定済み。形は変えず、選んだもの（.segment.on）と同じ色にする */
+.section-action.on {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+}
+
+.stack > .page-head {
+  margin-bottom: 0;
+}
+
+.menu {
+  position: relative;
+}
+
+/*
+ * 1つずつ出す幅で、一覧から中身へ入る・戻る（page-move.ts）
+ * 中身は少し小さい所から大きくなって入り、戻るときは小さくなって消える。一覧はその後ろで動かない
+ */
+::view-transition-group(root) {
+  animation-duration: var(--motion-slow);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-move="in"]::view-transition-new(root) {
+  animation: deepen var(--motion-slow) var(--ease-out);
+}
+
+:root[data-move="out"]::view-transition-old(root) {
+  z-index: 1;
+  animation: recede var(--motion-slow) var(--ease-out) forwards;
+}
+
+/* 下のタブ・左のメニュー・小さなタイマー・お知らせは、どちらの画面にもあるので動かさない */
+:root[data-move] .tabs {
+  view-transition-name: tabs;
+}
+
+:root[data-move] .side {
+  view-transition-name: side;
+}
+
+:root[data-move] .mini-timer {
+  view-transition-name: timer;
+}
+
+:root[data-move] .toast-region {
+  view-transition-name: toast;
+}
+
+::view-transition-group(tabs),
+::view-transition-group(side),
+::view-transition-group(timer),
+::view-transition-group(toast),
+::view-transition-new(tabs),
+::view-transition-new(side),
+::view-transition-new(timer),
+::view-transition-new(toast) {
+  animation: none;
+}
+
+::view-transition-old(tabs),
+::view-transition-old(side),
+::view-transition-old(timer),
+::view-transition-old(toast) {
+  display: none;
+}
+
+/*
+ * 読み込んでいる間の枠（ui/Loading.tsx）。0.3秒たっても終わらないときだけ見せる
+ * 動きではなく待つ長さなので、動きのトークンは使わない
+ */
+.loading {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.loading-item {
+  height: var(--control-h);
+  border-radius: var(--radius-sm);
+  background: var(--loading);
+  animation: show-late 0s 300ms both;
+}
+
+.loading.box {
+  gap: var(--space-3);
+}
+
+.loading.box .loading-item {
+  height: 128px;
+  border-radius: var(--radius);
+}
+
+/* 残したままの見出しが動かないよう、前の中身が長くてもページを縮めすぎない */
+.view-panel .loading {
+  min-height: 80vh;
+}
+
+@keyframes show-late {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* 行を滑らせるための入れ物（ui/Slide.tsx）。並びには入らない */
+.slide {
+  display: contents;
+}
+
+/*
+ * 押した部品のそばに出るもの。押した所から大きくなって出て、消えるときは短く消えるだけにする
+ * 起点（--trigger-anchor-point）は、画面の端で向きが反転しても React Aria が合わせる
+ */
+.menu-list,
+.switcher-list,
+.info-popover,
+.tooltip {
+  transform-origin: var(--trigger-anchor-point);
+}
+
+.menu-list[data-entering],
+.switcher-list[data-entering],
+.info-popover[data-entering],
+.tooltip[data-entering] {
+  animation: deepen var(--motion-base) var(--ease-out);
+}
+
+/* 消え終わってから外れるまでの1コマで元に戻らないよう、最後の見た目を残す（forwards） */
+.menu-list[data-exiting],
+.switcher-list[data-exiting],
+.info-popover[data-exiting],
+.tooltip[data-exiting] {
+  animation: vanish var(--motion-fast) var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 開いた一覧。置く場所と向きは React Aria が決める（画面の端では内側へ反転する） */
+.menu-list {
+  min-width: var(--menu-min-w);
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--popover-shadow);
+}
+
+.menu-items {
+  display: grid;
+  outline: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  outline: none;
+}
+
+/* マウスを乗せたときも、矢印キーで移ったときも、同じ色で今の行を示す */
+.menu-item[data-focused] {
+  background: var(--surface-2);
+}
+
+.menu-item[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* 消すなどの重い操作。区切り線で離し、赤い字にする */
+.menu-item.danger {
+  color: var(--danger);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 4px 4px;
+  margin-top: var(--space-1);
+}
+
+/* カードの見出しの下に開く、名前を変える・設定などの欄 */
+.panel {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* 開いた欄の名前と「×」。横に並ぶ欄の中でも1行を使い、「×」をいつも右上に置く */
+.panel-head {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.panel-head > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.inline-form .input {
+  flex: 1 1 160px;
+}
+
+/* 中身（日時の欄など）が広くても、フォームの幅を超えないようにする */
+.inline-form > * {
+  max-width: 100%;
+}
+
+.inline-actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: var(--space-1_5);
+  margin-left: auto;
+}
+
+/* 締め切りとタスクの説明（projects/Description.tsx） */
+.description {
+  font-size: var(--text-base);
+}
+
+.description-label {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.description-text {
+  margin: 0;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.description .fold-button {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.description .fold-body {
+  padding: 0 0 var(--space-1);
+}
+
+.box-description {
+  padding: var(--space-1) var(--space-2);
+}
+
+/* 押せる高さは残し、上の題名とは離さない */
+.task-description:has(.fold-button),
+.deadline-description:has(.fold-button) {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+/* 字の左端を行の題名とそろえる。つまみがあるときは、その分だけ下げる */
+.task-description {
+  padding: 0 var(--space-2) var(--space-1);
+}
+
+.task-description:not(:has(.fold-button)) {
+  padding-bottom: var(--space-2);
+}
+
+.task-description.draggable {
+  margin-left: calc(14px + var(--space-1));
+}
+
+.deadline-description {
+  padding-bottom: var(--space-2);
+}
+
+/* 説明の欄と、欄のいちばん下のボタンの行。ほかの入力欄と同じ行には並べない */
+.description-foot {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.description-field {
+  padding-bottom: var(--space-2);
+}
+
+.long-text {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.long-text .field {
+  display: grid;
+}
+
+.long-text textarea {
+  width: 100%;
+  /* 3行ぶん。書いた分だけ伸びる */
+  min-height: 5.5em;
+  max-height: 40vh;
+  field-sizing: content;
+  font: inherit;
+  resize: vertical;
+}
+
+.long-text-count {
+  justify-self: end;
+}
+
+.description-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stack-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 完了にする2つのボタン。スマホの幅では入りきらないので折り返す */
+.complete-actions {
+  flex-wrap: wrap;
+}
+
+/* 1行が長くなりすぎない幅にする */
+.create-form {
+  max-width: 720px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.field-label {
+  font-size: var(--text-md);
+  color: var(--ink-2);
+  padding: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+/* チームの決め方。3つから1つを選ぶので、並んだボタンの形にして一目で比べられるようにする */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: var(--space-1_5) var(--space-3_5);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment.on {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.segment:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.deadline-tail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.row-actions {
+  display: inline-flex;
+}
+
+.row-actions .icon-button {
+  width: var(--icon-button-xs);
+  height: var(--icon-button-xs);
+}
+
+/* 締め切りの一覧の下の、足すボタンと、その下に開く欄 */
+.add-deadline {
+  margin-top: var(--space-3);
+}
+
+.add-deadline-panel {
+  padding-top: var(--space-2);
+}
+
+.add-deadline-panel > .panel {
+  margin-top: 0;
+}
+
+/* --- スマホ --- */
+
+@media (max-width: 600px) {
+  .header {
+    padding: var(--space-2_5) var(--space-4);
+  }
+
+  .main {
+    padding: var(--space-4);
+  }
+
+  .user > span {
+    display: none;
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .deadline-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--space-3);
+  }
+
+  .deadlines .when {
+    grid-column: 1 / -1;
+    font-size: var(--text-sm);
+  }
+}
+
+/*
+ * ポモドーロタイマー（Pomodoro.tsx・Tomato.tsx）
+ * 実はソーダ色、へたと輪は濃いソーダ色。作業か休憩かは色ではなく、泡の動きと言葉で分ける
+ */
+/*
+ * 1画面に収める。トマトの大きさは、使える高さ（画面の高さから周りの分 --pomodoro-chrome を引いたもの）の 42%
+ * 前は大きさが決まっていて、スマホでは縦に長すぎ、QHD では小さすぎた
+ * 次に「残りの高さを全部トマトに」したら、FHD で画面の 57%、QHD で 63% になって大きすぎた
+ * 割合にすると、ノート PC から QHD まで画面の高さの 35〜37% にそろう。480px より大きくしても読みやすさは変わらない
+ */
+.pomodoro {
+  --pomodoro-chrome: 96px;
+  --tomato-size: clamp(140px, min(calc((100dvh - var(--pomodoro-chrome)) * 0.42), 72vw), 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-height: calc(100dvh - var(--pomodoro-chrome));
+}
+
+.pomodoro .tomato {
+  width: var(--tomato-size);
+  height: auto;
+}
+
+@media (max-width: 480px) {
+  .pomodoro {
+    gap: var(--space-3_5);
+  }
+}
+
+/* 高さのある大きな画面（QHD など）では、トマトに合わせて字とボタンも大きくする。小さいままだと離れて読めないため */
+@media (min-width: 1600px) and (min-height: 1200px) {
+  .pomodoro {
+    --pomodoro-chrome: 140px;
+    gap: 28px;
+  }
+
+  .pomodoro .button {
+    min-height: 48px;
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-lg);
+  }
+
+  .pomodoro-phase {
+    font-size: var(--text-xl);
+  }
+
+  .pomodoro-sound,
+  .pomodoro-setup label {
+    font-size: 17px;
+  }
+}
+
+.pomodoro-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tomato {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tomato-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.tomato-ring {
+  fill: none;
+  stroke: var(--soda-deep);
+  stroke-width: 4;
+  stroke-linecap: round;
+  /* 1秒ごとの数え直しが、カクつかずになめらかに減って見えるようにする */
+  transition: stroke-dashoffset 260ms linear;
+}
+
+/* 塗りが減ったあとの実。白い面の上でもトマトの形が残るよう、薄い色と細いふちで描く */
+.tomato-empty {
+  fill: var(--soda-wash);
+}
+
+.tomato-outline {
+  fill: none;
+  stroke: var(--soda);
+  stroke-width: 1.5;
+}
+
+.tomato-calyx {
+  fill: var(--soda-deep);
+}
+
+.tomato-stem {
+  fill: none;
+  stroke: var(--soda-deep);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.tomato-bubble {
+  fill: var(--fizz);
+  opacity: 0.85;
+}
+
+.tomato.work .tomato-bubble {
+  animation: fizz-rise 2.6s ease-in infinite;
+}
+
+/* 休憩中は同じ泡をゆっくり上らせる。ひと休みしながら炭酸が戻ってくる感じにする */
+.tomato.rest .tomato-bubble {
+  animation: fizz-rise 5.2s ease-in-out infinite;
+}
+
+/* 一時停止は、泡と水面をその場で止める */
+.tomato.paused .tomato-bubble {
+  animation: fizz-rise 2.6s ease-in infinite;
+  animation-play-state: paused;
+}
+
+.tomato.paused .wave {
+  animation-play-state: paused;
+}
+
+.pomodoro-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0_5);
+}
+
+.pomodoro-phase {
+  font-size: var(--text-body);
+  color: var(--ink-2);
+}
+
+.pomodoro-clock {
+  font-size: clamp(40px, calc(var(--tomato-size) * 0.18), 112px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.pomodoro-setup,
+.pomodoro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2_5);
+}
+
+.pomodoro-setup label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  font-size: var(--text-base);
+}
+
+.pomodoro-setup input {
+  width: 4.5em;
+  padding: var(--space-1_5) var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  text-align: right;
+}
+
+.pomodoro-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  font-size: var(--text-base);
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tomato.work .tomato-bubble,
+  .tomato.rest .tomato-bubble,
+  .tomato.paused .tomato-bubble {
+    animation: none;
+  }
+
+  .tomato-ring {
+    transition: none;
+  }
+}
+
+/* 集中の画面。画面全体に重ね、閉じるボタンだけを右上に残す */
+.full-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--surface);
+}
+
+.full-screen-body {
+  height: 100%;
+  overflow: auto;
+}
+
+.full-screen-dialog {
+  min-height: 100%;
+  padding: calc(48px + env(safe-area-inset-top)) var(--space-4)
+    calc(48px + env(safe-area-inset-bottom));
+  outline: none;
+}
+
+.full-screen-close {
+  position: fixed;
+  top: calc(var(--space-3) + env(safe-area-inset-top));
+  right: var(--space-3);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* 少し小さい所から大きくなって入り、閉じるときは短く消える */
+.full-screen[data-entering]:not(.still) {
+  animation: deepen var(--motion-slow) var(--ease-out);
+}
+
+.full-screen[data-exiting] {
+  animation: recede var(--motion-fast) var(--ease-in) forwards;
+}
+
+@keyframes deepen {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* 押すと集中の画面が開く、小さなトマトと残り時間。ホームの項目と小さなタイマーで使う */
+.pomodoro-open {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pomodoro-open:hover {
+  background: var(--surface-2);
+}
+
+.pomodoro-open .tomato {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.pomodoro-open-text {
+  display: grid;
+  min-width: 0;
+}
+
+.pomodoro-open .pomodoro-phase {
+  font-size: var(--text-md);
+}
+
+.pomodoro-open .pomodoro-clock {
+  font-size: var(--text-xl);
+}
+
+.pomodoro-card {
+  display: flex;
+  /* 狭い欄では、時計がボタンに隠れないよう、ボタンを次の行へ送る */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pomodoro-card .button {
+  flex: none;
+}
+
+/* 動いている間の小さなタイマー。どのページでも画面の右下に出す。確認やシート（50）の下、タブ（10）の上 */
+.mini-timer {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--popover-shadow);
+  animation: rise var(--motion-base) var(--ease-out);
+}
+
+.mini-timer .icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* 戻る動きを rise の reverse にすると、同じ名前の動きは始まり直さず、出ている途中や出たあとに閉じると瞬間で消える */
+@keyframes sink {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* ページの最後のものがタイマーに隠れないよう、同じ高さを下に空ける。上のものは動かない */
+.with-timer .main:not(.main-split)::after,
+.with-timer .projects-content:not(:empty)::after {
+  content: "";
+  display: block;
+  height: 80px;
+}
+
+/* 一覧と中身のどちらか1つを出す幅では、一覧の下にも空ける */
+@media (max-width: 1099px) {
+  .with-timer .projects-list::after {
+    content: "";
+    flex: none;
+    height: 80px;
+  }
+}
+
+/* お知らせは、タイマーに重ならないよう上に出す */
+body:has(.mini-timer) .toast-region {
+  bottom: calc(80px + var(--space-4));
+}
+
+@media (max-width: 480px) {
+  .mini-timer {
+    right: var(--space-3);
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.mini-timer) .toast-region {
+    bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+}
+
+/* サーバー全体の設定（タイムゾーン）。表の上に1行で置く */
+.preference {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.preference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.preference-name {
+  font-weight: 600;
+}
+
+.preference > * {
+  min-width: 0;
+}
+
+/* 地域の名前が長いと、選択欄がカードより広くなっていた。カードの幅に収め、長い名前は欄の中で切る */
+.preference select {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-1_5) var(--space-2_5);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* 下のナビに最後の行が隠れないよう、ナビの高さの分を空ける。600px の余白より後に書いて勝たせる */
+@media (max-width: 480px) {
+  .main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+/* --- タスク（projects/TasksView.tsx） --- */
+
+/*
+ * 左にタスク、右にメンバー（落とす先）。右はスクロールしても見えるよう貼り付け、
+ * 下のほうのタスクからもドラッグできるようにする（チーム分けの「決まっていない人」と同じ）
+ */
+.task-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.task-people {
+  position: sticky;
+  top: calc(var(--view-head, 0px) + var(--place-head, 0px) + var(--space-3));
+  max-height: calc(100vh - var(--view-head, 0px) - var(--place-head, 0px) - var(--space-6));
+  overflow: auto;
+}
+
+@container detail (max-width: 700px) {
+  .task-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-people {
+    position: static;
+    max-height: none;
+  }
+
+  /*
+   * 下に回ったメンバーは画面の外にあることが多いので、ドラッグのあいだだけ画面の下に出す
+   * グリッドのままだと自分の段から出られず貼り付かないので、並べ方も変える
+   */
+  .task-layout.dragging {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-layout.dragging .task-people {
+    position: sticky;
+    top: auto;
+    bottom: 0;
+    z-index: 6;
+    max-height: 45vh;
+    padding: var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--popover-shadow);
+  }
+
+  .task-layout.dragging .task-people-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+/*
+ * 1つの締め切りの箱。上に締め切り、線の下に提出物とタスク
+ * 箱は締め切りだけにし、タスクの行は細い線で分ける。タスクも1件ずつ囲むと、締め切りより目立ってどちらが入れ物か分からなかった
+ */
+.task-main {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.task-main > .note {
+  margin: 0;
+}
+
+/* 見出しの無いところ（ふつうのプロジェクト）の「ヘルプを依頼」。見出しがあれば、その行の右端に入る */
+.help-ask-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-form {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.task-panel .help-form {
+  padding: 0;
+  background: none;
+}
+
+.help-list {
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  border-radius: var(--radius);
+  background: var(--lemon-wash);
+}
+
+.help-list h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  margin: 0;
+  font-size: var(--text-body);
+}
+
+.help-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-rows > li + li {
+  border-top: 1px solid var(--line-strong);
+}
+
+.help-item {
+  padding-block: var(--space-2);
+}
+
+.help-task {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.help-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.help-foot .note {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* 箱の間隔は箱の下に付け、最後の分を戻す。畳むと間隔も一緒に無くなり、外したときに跳ばない */
+.task-boxes {
+  margin: 0 0 calc(var(--space-3) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.task-box-slot {
+  padding-bottom: var(--space-3);
+}
+
+.task-box {
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+/* 上のどこを押しても畳めるよう、ボタンの押せる範囲を全体に広げる */
+.task-box-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  transition:
+    background-color var(--motion-fast) var(--ease-out),
+    border-radius var(--motion-content) var(--ease-out);
+}
+
+/* 開くと下に中身が続くので、下の角は丸めない。丸いままだと、乗せたときの色が境の線の手前で欠ける */
+.task-box[data-expanded] .task-box-head {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.task-box-head:hover {
+  background: var(--soda-wash);
+}
+
+.task-box-when,
+.task-box-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-0_5) var(--space-1_5);
+  margin: 0;
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.task-box-when > *,
+.task-box-summary > * {
+  flex: none;
+}
+
+.task-box-when .note {
+  margin: 0;
+}
+
+.task-box-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.task-box-toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.task-box-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.task-box-toggle:focus-visible {
+  outline: none;
+}
+
+.task-box-head:has(.task-box-toggle:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.task-box-title,
+.task-box-when {
+  grid-column: 1;
+}
+
+/* 件数と提出の様子。右に寄せ、上を2行に収める */
+.task-box-summary {
+  flex-direction: column;
+  align-items: flex-end;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.task-box-mark {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--soda-deep);
+  transition: transform var(--motion-content) var(--ease-out);
+}
+
+.task-box[data-expanded] .task-box-mark {
+  transform: rotate(180deg);
+}
+
+/* 上との境の線は中身のほうに付け、中身と一緒に開くようにする */
+.task-box-body {
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+/* 提出物とお知らせの字の左端を、箱の名前とそろえる */
+.task-box-body > .submission,
+.task-suggest-slot {
+  padding: var(--space-2);
+}
+
+/*
+ * 提出物とタスクの仕切り。タスクが無ければ「タスクを追加」の上に引く
+ * 見出しの下の線と同じく箱の端まで引き、行の間の線と見分ける
+ * 一覧は .slide に包まれるので、.task-list を直に指すと当たらない
+ */
+.task-box-body > * + .slide > .task-list,
+.task-box-body > :not(.slide) + .task-add {
+  margin-inline: calc(var(--space-2) * -1);
+  border-top: 1px solid var(--line);
+}
+
+.task-box-body > * + .slide > .task-list {
+  padding-inline: var(--space-2);
+}
+
+.task-box-body > :not(.slide) + .task-add {
+  width: calc(100% + var(--space-2) * 2);
+  padding-inline: var(--space-4);
+}
+
+.task-loose,
+.task-finished {
+  margin-top: var(--space-3);
+}
+
+.task-loose h3,
+.task-finished h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-body);
+}
+
+/* 箱に入れないので、字と線の両端を見出しと箱にそろえる */
+.task-loose .task-item,
+.task-loose .task-description,
+.task-loose .task-panel,
+.task-loose .task-add,
+.task-loose .task-add-form {
+  padding-inline: 0;
+}
+
+/* 選んだ色は、余白ではなく影で左右に広げる。余白を付けると、選んだときに中身の幅が狭まって動く */
+.task-loose .task-item.picked {
+  box-shadow:
+    calc(var(--space-2) * -1) 0 var(--soda-wash),
+    var(--space-2) 0 var(--soda-wash);
+}
+
+/* 箱の中は、行を細い線だけで分ける */
+.task-main .task-list {
+  gap: 0;
+}
+
+.task-main .task-item {
+  min-height: 48px;
+  border-radius: 0;
+  background: none;
+}
+
+.task-main .task-list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.task-main .task-item.picked {
+  background: var(--soda-wash);
+}
+
+/* タスクの行に続く、足すための行。字の左端は行の題名にそろえる */
+.task-add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: 0 solid var(--line);
+  background: none;
+  color: var(--soda-deep);
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 開いているあいだも地を付けたままにし、右端の矢印を上に向けて、もう一度押すと閉じると分かるようにする */
+.task-add:is(:hover, [aria-expanded="true"]) {
+  --add-ground: var(--soda-wash);
+  background: var(--add-ground);
+}
+
+.task-loose .task-add:is(:hover, [aria-expanded="true"]) {
+  box-shadow:
+    calc(var(--space-2) * -1) 0 var(--add-ground),
+    var(--space-2) 0 var(--add-ground);
+}
+
+.task-add-mark {
+  flex: none;
+  margin-left: auto;
+  transition: transform var(--motion-content) var(--ease-out);
+}
+
+.task-add[aria-expanded="true"] .task-add-mark {
+  transform: rotate(180deg);
+}
+
+.slide + .task-add {
+  border-top: 1px solid var(--line);
+}
+
+.task-add-form {
+  padding: var(--space-2);
+}
+
+.task-add-form > .input {
+  flex: 1 0 100%;
+}
+
+.task-add-form .button {
+  flex: none;
+}
+
+.task-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* 行の下に開く欄。字の左端を行の題名とそろえる */
+.task-panel {
+  padding: var(--space-1) var(--space-2) var(--space-3);
+}
+
+/* 完了のボタン。行の主な操作なので、ソーダ色の輪郭で目に入るようにする。完了したものの「戻す」は目立たせない */
+.task-done-button {
+  flex: none;
+  gap: var(--space-1);
+  border-color: var(--soda-deep);
+  color: var(--soda-deep);
+}
+
+.task-done-button:hover {
+  background: var(--soda-wash);
+}
+
+.task-done-button.quiet {
+  border-color: transparent;
+}
+
+.task-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+.task-title.draggable {
+  padding: var(--space-1) var(--space-1_5) var(--space-1) 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: grab;
+}
+
+.task-title.draggable:active {
+  cursor: grabbing;
+}
+
+.task-title .grip {
+  flex: none;
+  color: var(--muted);
+}
+
+.task-item.picked {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+}
+
+.task-title-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+}
+
+.task-title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task-item.done .task-title-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* 題名のボタンの右端に置く、担当と「ヘルプ依頼中」。狭いときは題名の下へ回る */
+.task-meta {
+  flex: none;
+  max-width: 45%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 var(--space-1_5);
+}
+
+/* 自分の担当は太字にして、まず目に入るように */
+.task-who {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.task-who .spin {
+  margin-left: var(--space-1);
+  vertical-align: -1px;
+}
+
+.task-who.mine {
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+/*
+ * リストの幅で並べ方を変える。PC でも右のメンバーの欄と並ぶとリストは狭くなるため、画面の幅ではなくリストの幅で決める
+ * 担当・完了・「…」を横に並べると、題名が2〜3字ずつ折り返して読めなくなっていた
+ * 40rem より狭ければ、題名に12字ほどは残るように、担当を題名の下へ回す
+ */
+.task-list {
+  container: task-list / inline-size;
+}
+
+@container task-list (max-width: 40rem) {
+  .task-title-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .task-title-body .task-title-text {
+    align-self: stretch;
+  }
+
+  .task-meta {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/*
+ * スマホの幅でも、左に題名と担当の2行、右に完了と「…」を上下の真ん中に置く（ホームの行と同じ形）
+ * 題名の幅を残すため、ドラッグの取っ手（指では使わない）と提出物のリンク（「…」にある）は出さない
+ */
+@container task-list (max-width: 24rem) {
+  .task-title .grip,
+  .task-item > .icon-button {
+    display: none;
+  }
+
+  .task-description.draggable {
+    margin-left: 0;
+  }
+
+  .task-item {
+    gap: var(--space-1);
+  }
+}
+
+.task-done {
+  margin-top: var(--space-4);
+}
+
+/*
+ * 開閉する欄（ui/Disclosure.tsx）。高さは React Aria が測って --disclosure-panel-height に入れる
+ * 行き過ぎて戻る動きは使わない。中身が欠けて見えるため
+ */
+.fold {
+  height: var(--disclosure-panel-height);
+  overflow: clip;
+  transition: height var(--motion-content) var(--ease-out);
+}
+
+/*
+ * その場に開く欄と、増える・消える行（ui/Reveal.tsx）。中身の高さは 1fr のままで、測らずに畳める
+ * 切り取るのは動いているあいだだけ。いつも切り取ると、中のボタンのフォーカスの輪が欠けるため
+ */
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  scroll-margin-block: var(--space-4);
+  transition: grid-template-rows var(--motion-content) var(--ease-out);
+}
+
+.reveal > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.reveal:not([data-phase="open"]) > * {
+  overflow: clip;
+}
+
+.reveal[data-phase="closing"] {
+  grid-template-rows: 0fr;
+}
+
+/* 開いた欄を画面に入れるときに、小さなタイマーと下のナビに隠れない所まで送る */
+.with-timer .reveal {
+  scroll-margin-bottom: 96px;
+}
+
+@media (max-width: 480px) {
+  .reveal {
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .with-timer .reveal {
+    scroll-margin-bottom: calc(152px + env(safe-area-inset-bottom));
+  }
+}
+
+@starting-style {
+  .reveal[data-phase="opening"] {
+    grid-template-rows: 0fr;
+  }
+}
+
+.fold-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-h);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--soda-deep);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.fold-mark {
+  transition: transform var(--motion-content) var(--ease-out);
+}
+
+[data-expanded] > .fold-button .fold-mark {
+  transform: rotate(180deg);
+}
+
+.fold-body {
+  padding-top: var(--space-2);
+}
+
+/* 締め切りのタスクが全部終わったときの勧め */
+.task-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1_5) var(--space-2_5);
+  margin: 0;
+  padding: var(--space-2) var(--space-2_5);
+  border-radius: var(--radius-sm);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-size: var(--text-base);
+}
+
+/* 下の欄を開いているボタン。欄の中の送るボタンと同じ言葉のことがあるので、押した状態だと分かる地を付ける */
+.button[aria-expanded="true"] {
+  background: var(--soda-wash);
+}
+
+.button.small {
+  min-height: 30px;
+  padding: var(--space-1) var(--space-2_5);
+  font-size: var(--text-md);
+}
+
+/* 名前は見出し、状態は印、中身のリンクは枠にして、読まなくても見分けられるようにする */
+/* 320px でも、閉じるボタンだけが次の行に落ちないようにする */
+.submit-form {
+  flex-wrap: nowrap;
+}
+
+.submit-form .input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.submit-form .button {
+  flex: none;
+}
+
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1_5);
+  font-size: var(--text-md);
+}
+
+/* 開閉するもの（.reveal）は、上との間隔も一緒に畳むので、間隔を中に付ける */
+.submission {
+  font-size: var(--text-base);
+}
+
+.submission > .reveal > *,
+.submission-review {
+  padding-top: var(--space-2);
+}
+
+.submission-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 30px;
+}
+
+.submission-head .button {
+  margin-left: auto;
+}
+
+.submission-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.submission-label svg {
+  flex: none;
+  color: var(--soda-deep);
+}
+
+.submission-body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+/* 出したもの。添付ファイルのような枠にして、押すと開くことを示す */
+.submission-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--soda-deep);
+  text-decoration: none;
+}
+
+.submission-link:hover {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+}
+
+.submission-link svg {
+  flex: none;
+}
+
+.submission-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.submission .note {
+  margin: 0;
+}
+
+.submission-review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+}
+
+/* 修正依頼のひとことは長くなりうるので、リンクの行とは分けて全幅で折り返す */
+.submission-review-note {
+  margin: 0;
+  padding: var(--space-1_5) var(--space-2_5);
+  border-radius: var(--radius-sm);
+  background: var(--lemon-wash);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* チーム名の下に置く。表の列は増やさない（依頼があるのは、たいてい一部のチームだけのため） */
+.overview-help {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-0_5);
+}
+
+.overview-submission {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* メンバー。1人1枠で、タスクを落とす先になる */
+.task-people-list {
+  display: grid;
+  /* 下の縁に出る「ここにドロップ」が、次の名前に重ならず、最後の欄でも切れないだけ空ける */
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+}
+
+.task-person {
+  padding: var(--space-2) var(--space-2_5);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* 担当なしの欄は、人の欄と見分けるため、背景を付けずに点線で囲む */
+.task-person.nobody {
+  background: none;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+}
+
+.task-person-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 30px;
+}
+
+.task-person-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: var(--text-base);
+}
+
+.task-count {
+  margin-left: auto;
+  font-size: var(--text-md);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.task-person-head .team-actions {
+  margin-left: 0;
+}
+
+.task-people-hint {
+  margin: 0 0 var(--space-2);
+}
+
+.task-join {
+  margin-bottom: var(--space-3);
+}
+
+/* 運営の「全チーム」の表。締め切りが多いときは横にスクロールする */
+.table-scroll {
+  /* 読み上げだけの文字（absolute）も、この枠の中でスクロールさせる。無いとスマホでページごと横に広がった */
+  position: relative;
+  overflow-x: auto;
+}
+
+.overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.overview-table th,
+.overview-table td {
+  padding: var(--space-2) var(--space-2_5);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.overview-table thead th {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 締め切りが多くて横にスクロールしても、どのチームの行かが分かるようにする */
+.overview-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--view-ground, var(--surface));
+}
+
+.overview-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-table a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--soda-deep);
+}
+
+/* --- 未完了のタスクの推移（TaskChart.tsx） --- */
+
+.task-chart {
+  margin-top: var(--space-4);
+}
+
+.task-chart h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+}
+
+.chart-box svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* 目盛りの線と字は控えめに。線（データ）が主役 */
+.chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart-tick {
+  fill: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: var(--series);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* 数の字はデータの色にしない（字は字の色で読む） */
+.chart-value {
+  fill: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.chart-deadline line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.chart-deadline text {
+  fill: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.chart-hover line {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.chart-hover circle {
+  fill: var(--surface);
+  stroke: var(--series);
+  stroke-width: 2;
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--chart-shadow);
+}
+
+.chart-table {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+}
+
+/*
+ * スマホの機能の表。そのままだとチャンネル名の列が幅の大半を取り、スイッチが2列しか見えなかった
+ * 名前は折り返して細い列に収め、機能名はアイコンの下に小さく折り返す。スイッチも少し小さくする
+ */
+/*
+ * 狭い画面の機能の一覧（ScopeList）。チャンネルを選び、その機能を縦に並べる
+ */
+.scope-picker .input {
+  width: 100%;
+}
+
+.row-locked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  margin: 0;
+}
+
+.feature-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) 0;
+}
+
+.feature-row + .feature-row {
+  border-top: 1px solid var(--line);
+}
+
+.feature-icon {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.feature-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 行の名前。押せる範囲を行の高さまで広げ、指で押しやすくする */
+.feature-text .feature-head {
+  min-height: 40px;
+  font-weight: 600;
+}
+
+/*
+ * スマホの割り当て（AssignSheet）。画面の下から出し、選んだものを上、入れる先を下に並べる
+ * 親指が届く下側に入れる先を置き、一覧の中を探してスクロールしなくて済むようにする
+ */
+/* 画面の端のお知らせ。一覧の位置を動かさないよう、重ねて出す（ui/Toast.tsx） */
+.toast-region {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 40;
+  display: grid;
+  gap: var(--space-2);
+  max-width: min(28rem, calc(100vw - 2 * var(--space-4)));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--popover-shadow);
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+/* 下から出て、下へ戻る。一覧には重ねているだけなので、出ても消えても行は動かない */
+.toast {
+  animation: rise var(--motion-base) var(--ease-out);
+}
+
+.toast[data-exiting] {
+  animation: sink var(--motion-fast) var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+.toast.error {
+  color: var(--danger);
+}
+
+.toast-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* スマホでは下のタブに重ならないよう、タブの上に出す */
+@media (max-width: 480px) {
+  .toast-region {
+    right: var(--space-4);
+    bottom: calc(var(--space-10) + var(--space-8) + env(safe-area-inset-bottom));
+    left: var(--space-4);
+  }
+}
+
+/* 後ろを暗くする幕。押すと閉じる（React Aria の ModalOverlay） */
+.sheet-layer,
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  background: var(--veil);
+}
+
+/* 後ろを暗くする幕は、明るさだけを変える。閉じ始めたら、下のページをすぐ押せるようにする */
+.sheet-layer[data-entering],
+.dialog-layer[data-entering] {
+  animation: appear var(--motion-base) var(--ease-out);
+}
+
+.sheet-layer[data-exiting],
+.dialog-layer[data-exiting] {
+  animation: vanish var(--motion-fast) var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+/* スマホでは下から出て、下へ戻る。広い画面では真ん中に出るので、確認の画面と同じ動きにする（下の 821px） */
+.sheet[data-entering] {
+  animation: rise var(--motion-base) var(--ease-out);
+}
+
+.sheet[data-exiting] {
+  animation: sink var(--motion-fast) var(--ease-in) forwards;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: 75vh;
+  overflow: auto;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  box-shadow: var(--sheet-shadow);
+}
+
+.sheet-dialog {
+  outline: none;
+}
+
+/*
+ * 検索欄のあるシートは、高さを決めておく
+ * 絞るたびに縮むと、下から出したシートでは検索欄が下へずれ、次に押した所がシートの外になって閉じるため
+ */
+.sheet:has(.sheet-search) {
+  height: 75vh;
+}
+
+/*
+ * 消す・終了するなどの前の確認。真ん中に出す
+ * ボタンは右にそろえ、進めるボタンを右端に置く（ほかのアプリと同じ並び）
+ */
+.dialog-layer {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.dialog {
+  width: min(420px, 100%);
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--popover-shadow);
+}
+
+.dialog[data-entering] {
+  animation: deepen var(--motion-base) var(--ease-out);
+}
+
+.dialog-body {
+  outline: none;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dialog-detail {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* 選択肢が多くてスクロールしても、選んだものと閉じるボタンを残す */
+.sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2_5) var(--space-3);
+  border: 1px solid var(--soda-deep);
+  border-radius: var(--radius-sm);
+  background: var(--soda-wash);
+}
+
+.sheet-head-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sheet-question {
+  margin: var(--space-3_5) 0 var(--space-2);
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.sheet-options {
+  display: grid;
+  gap: var(--space-1_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-option:hover:not(:disabled) {
+  background: var(--soda-wash);
+}
+
+/* いまいる場所。灰色に塗って、いまの場所だと分かるようにする。字は添えない */
+.sheet-option.here {
+  border-color: var(--off);
+  background: var(--off);
+  color: var(--muted);
+  cursor: default;
+}
+
+.sheet-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sheet-option-detail {
+  flex: none;
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+/* 広い画面では、画面の真ん中に出す（下から出ると、マウスから遠い） */
+@media (min-width: 821px) {
+  .sheet-layer {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet {
+    width: min(440px, calc(100vw - 48px));
+    border-radius: var(--radius);
+  }
+
+  .sheet[data-entering] {
+    animation: deepen var(--motion-base) var(--ease-out);
+  }
+
+  .sheet[data-exiting] {
+    animation: none;
+  }
+}
+
+/* 入れる先が下に回る幅ではシートで入れるので、一覧の中の「ここに入れる」は出さない */
+@container detail (max-width: 700px) {
+  .put-here {
+    display: none;
+  }
+}
+
+/*
+ * --- 外枠とメニュー（App.tsx・Menu.tsx） ---
+ * 狭い画面: タブで移り、メニューは1つのページにする
+ * 広い画面（900px 以上）: 左の列にタブとメニューの項目を置いたままにする
+ */
+.shell {
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+.side {
+  display: none;
+}
+
+/* 狭い画面のメニューのページ。1行が長くなると、名前と右の値が離れて読みにくいので幅を抑える */
+.menu-page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.menu-page > :not(.page-bar) {
+  max-width: 560px;
+}
+
+.menu-part {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.menu-part-head {
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+/* サーバーを選ぶまでは、左の列が無い幅ではここからログアウトする */
+.picker-account {
+  max-width: 560px;
+  margin: var(--space-6) auto 0;
+}
+
+/* 左上のサーバーの切り替え */
+.switcher {
+  position: relative;
+}
+
+.switcher-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switcher-button[data-hovered],
+.switcher-button[data-pressed],
+.switcher-button[aria-expanded="true"] {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+
+.switcher-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.switcher-chevron {
+  flex: none;
+  color: var(--muted);
+}
+
+/* 一覧の幅はボタンと同じ（--trigger-width は React Aria が入れる） */
+.switcher-list {
+  width: var(--trigger-width);
+  max-height: min(70vh, 480px);
+  overflow: auto;
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--popover-shadow);
+}
+
+.switcher-list [role="menu"] {
+  display: grid;
+  outline: none;
+}
+
+.switcher-list section {
+  display: grid;
+}
+
+.switcher-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  min-height: 44px;
+  padding: var(--space-1_5) var(--space-2);
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+.switcher-item[data-focused] {
+  background: var(--surface-2);
+}
+
+.switcher-item[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.switcher-item .guild-icon {
+  width: 28px;
+  height: 28px;
+  font-size: var(--text-md);
+}
+
+.switcher-item svg {
+  flex: none;
+  color: var(--soda-deep);
+}
+
+.side-list {
+  display: grid;
+  gap: var(--space-0_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-1_5) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-2);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 枠は内側に描く。外側だと、すぐ下の項目の地に隠れて欠ける */
+.side-item:focus-visible {
+  outline-offset: -2px;
+}
+
+.side-item:hover {
+  background: var(--surface-2);
+}
+
+.side-item > .mark {
+  border-radius: var(--radius-sm);
+  background: var(--soda-wash);
+}
+
+.side-item[aria-current] {
+  background: none;
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.side-item .guild-icon {
+  width: 28px;
+  height: 28px;
+  font-size: var(--text-md);
+}
+
+.side-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.side-item-state {
+  flex: none;
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.side-item-go {
+  flex: none;
+  color: var(--muted);
+}
+
+/* 押すと、ページではなく選択肢が開く項目（テーマ）。開いているあいだも地を付けたままにする */
+.side-item[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+
+/* スイッチの項目。ほかの行と同じく、アイコン・名前・右端の値の順に並べる */
+.side-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  min-height: 44px;
+  padding: var(--space-1_5) var(--space-2);
+  color: var(--ink-2);
+}
+
+.side-switch .switch {
+  order: 1;
+}
+
+/* 名前が2行になっても、アイコンが縮んで名前の頭がずれないようにする */
+.side-item > svg,
+.side-switch > svg {
+  flex: none;
+}
+
+.side-note {
+  margin: 0;
+  padding-inline: var(--space-2);
+}
+
+/* 報告用の情報。長い行があっても画面を横に広げない */
+.report {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.report pre {
+  width: 100%;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.side-account {
+  margin-top: 0;
+}
+
+.side-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-base);
+}
+
+.demo-note {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--soda-wash);
+  font-size: var(--text-sm);
+}
+
+.demo-note h2 {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.demo-note p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .shell-body > .demo-note {
+    display: none;
+  }
+
+  .side .demo-note {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100vh;
+    padding: var(--space-4) var(--space-3);
+    overflow: auto;
+    border-right: 1px solid var(--line);
+  }
+
+  /* 毎日使うタブから離し、下に寄せる */
+  .side-settings {
+    margin-top: auto;
+  }
+
+  .side .side-account {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .side .brand {
+    padding: 0 var(--space-2);
+  }
+
+  /* 押すとホームへ。ロゴはボタンの形にせず、乗せたときだけ地を付ける */
+  .side-brand {
+    padding: var(--space-1) 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .side-brand:hover {
+    background: var(--hover);
+  }
+
+  .shell .tabs,
+  .home-head .brand,
+  .picker-account {
+    display: none;
+  }
+
+  /*
+   * メニューの分だけ中身が狭くなるので、余白を少し広げつつ最大幅も広げる
+   * FHD（1920px）で左右が大きく空いていたので 1440px にした。これより広いと、1行の文が長くなりすぎて読みにくい
+   */
+  .shell .main {
+    max-width: 1440px;
+    padding: var(--space-8) var(--space-10);
+  }
+}
+
+/* タスクの場所の見出し。押せるときは、見出しの右に ▾ を付けたボタンにする */
+.task-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.task-place-actions {
+  flex: none;
+}
+
+/* .stack（grid）だと、貼り付けたものが自分の行の外へ出られず残らない */
+.task-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.task-view > * {
+  min-width: 0;
+}
+
+/*
+ * チームを切り替えて見る運営には、どのチームのタスクかも残す。どのチームも同じ締め切りが並ぶので、名前が無いと見分けられない
+ * 1列になる幅では、タスクの見える高さを優先して流す
+ */
+@container detail (min-width: 701px) {
+  .task-view:has(> .switchable) {
+    --place-head: 48px;
+  }
+
+  .task-place.switchable {
+    position: var(--keep);
+    top: var(--view-head, 0px);
+    z-index: 4;
+    align-items: center;
+    height: var(--place-head);
+    margin-block: calc(var(--space-2) * -1);
+    background: var(--view-ground);
+  }
+}
+
+.place-title,
+.place-button {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-0_5) var(--space-1_5);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.place-button {
+  padding: var(--space-1_5) var(--space-2_5) var(--space-1_5) var(--space-3);
+  margin-left: -12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.place-button:hover {
+  background: var(--soda-wash);
+}
+
+.place-name {
+  overflow-wrap: anywhere;
+}
+
+.place-open {
+  flex: none;
+  color: var(--soda-deep);
+}
+
+/* 場所選びの上は問いの文だけ。選んだものを出す枠（割り当て）と見分けるため、枠を付けない */
+.sheet-head.plain {
+  padding: 0 0 var(--space-1);
+  border: none;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.sheet-option.current {
+  border-color: var(--soda-deep);
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .place-title,
+  .place-button {
+    font-size: var(--text-lg);
+  }
+}
+
+/*
+ * 説明の吹き出し（ui/Tooltip.tsx）。濃い地に白い字で、ページの部品と見分ける
+ * 押すと開く説明（InfoPopover）は、中を読む時間があるので、白い地にふつうの字
+ */
+.tooltip {
+  max-width: min(320px, calc(100vw - 32px));
+  padding: var(--space-1_5) var(--space-2_5);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-soda);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  box-shadow: var(--popover-shadow);
+  pointer-events: none;
+}
+
+.info-popover {
+  max-width: min(320px, calc(100vw - 32px));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--popover-shadow);
+}
+
+.info-body {
+  padding: var(--space-2_5) var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  outline: none;
+}
+
+.info-arrow svg {
+  display: block;
+  fill: var(--surface);
+  stroke: var(--line-strong);
+}
+
+.info-arrow[data-placement="top"] svg {
+  margin-top: -1px;
+}
+
+.info-arrow[data-placement="bottom"] svg {
+  margin-bottom: -1px;
+  transform: rotate(180deg);
+}
+
+/* --- ホーム（docs/features/home.md） --- */
+
+/*
+ * 左に自分のタスク、右に締め切り・参加中・ポモドーロ。列に縦に積むだけにして、足すときに列へ1つ入れれば済むようにする
+ * 1つずつ枠で囲むと、枠・行・ボタンの線が重なって煩雑だった。左は白い地にそのまま置き、見て確かめるだけの右を1つの薄い地にまとめる
+ */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.home-column {
+  display: grid;
+  /* 決めないと、中のいちばん長い行の幅まで広がり、右の地からはみ出す */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+  /* 右の地の余白と同じだけ空け、左右の最初の見出しの高さをそろえる */
+  padding-block: var(--space-5);
+}
+
+.home-side {
+  padding-inline: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--pane);
+}
+
+/* 印の淡いソーダ色は、右の地に溶けて読めないので白にする。急ぎのレモン色はそのまま。1列では地が無いので要らない */
+@media (min-width: 901px) {
+  .home-side {
+    --muted: var(--pane-muted);
+    --line: var(--pane-line);
+  }
+
+  .home-side .badge:not(.soon, .overdue) {
+    background: var(--surface);
+  }
+}
+
+/*
+ * 1列のときは左右の列をほどき、中身のあるカード → 空のカード → ポモドーロ の順にそろえる
+ * 空のカードには押すものが無いので、見た目の順と Tab の順はずれない
+ */
+@media (max-width: 900px) {
+  .home-grid {
+    /* 1列では全部が続けて並ぶので、区切りの線を濃くし、まとまりの間も広く空ける */
+    --line: var(--line-strong);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  .home-column {
+    display: contents;
+  }
+
+  .home-slot {
+    min-width: 0;
+  }
+
+  .home-slot-empty {
+    order: 1;
+  }
+
+  .home-slot-tools {
+    order: 2;
+  }
+}
+
+.home-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2_5);
+  margin-bottom: var(--space-2);
+}
+
+/* 空のカードの下だけが広く空かないよう、文の既定の余白を消す */
+.home-card > .note,
+.pool > .note {
+  margin: 0;
+}
+
+.home-card-head .task-count {
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.home-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 行のどこを押しても開くよう、行の中身をボタンにする（タスクのタブの行と同じ考え） */
+.home-row-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-0_5);
+  padding: var(--space-1) var(--space-1_5) var(--space-1) 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-1_5) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+/*
+ * 行の地は付けず、間を細い線1本で分ける。乗せたときだけ地を付けて、押せることを示す
+ * 行の左右の余白の分だけ外へ出し、字の左端を見出しとそろえる
+ */
+.home-card .task-list,
+.home-list {
+  gap: 0;
+  margin-inline: calc(var(--space-2) * -1);
+}
+
+.home-card li + li {
+  border-top: 1px solid var(--line);
+}
+
+.home-card .task-item {
+  border-radius: 0;
+  background: none;
+}
+
+/* 指で押す幅では、行の上下を広く取る。2行の行が詰まって並ぶと、どこまでが1件か読み取りにくいため */
+@media (max-width: 900px) {
+  .home-card .task-item,
+  .home-card .home-row {
+    padding-block: var(--space-2_5);
+  }
+}
+
+/* 線で囲まない分、完了は字の色で押せることを示す */
+.home-card .task-done-button {
+  color: var(--soda-deep);
+}
+
+.home-row:hover,
+.home-card .home-task:hover {
+  background: var(--soda-wash);
+}
+
+.home-row .home-row-title,
+.home-row .home-row-meta {
+  grid-column: 1;
+}
+
+.home-row-chevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--muted);
+}
+
+.home-row-title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+.home-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2_5);
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.home-row-place {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * いちばん上の、次の締め切り。箱と色は中身のページの .next と同じで、中の字を行と同じボタンにして押せるようにする
+ * グラスも押せるので（意味が開く）、ボタンの中には入れず左に並べる
+ */
+.home-next {
+  align-items: center;
+}
+
+.home-next-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.home-next .next-label {
+  margin: 0;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* 右の地と上端をそろえ、ページでいちばん大きな字にする */
+@media (min-width: 901px) {
+  .home-next {
+    margin-top: calc(var(--space-5) * -1);
+    padding: var(--space-5);
+  }
+
+  .home-next .next-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* 行の左右の余白の分だけ外へ出し、字の左端を見出しと、矢印の右端をカードの余白とそろえる */
+.home-next .home-row {
+  width: calc(100% + var(--space-4));
+  margin-inline: calc(var(--space-2) * -1);
+}
+
+.home-next .home-row:hover {
+  background: var(--surface);
+}
+
+.home-next .next-title {
+  overflow-wrap: anywhere;
+}
+
+.home-next .home-row-meta {
+  color: var(--ink-2);
+}
+
+/* ほかの行と同じく、右端の上下の真ん中に置く */
+.home-next .home-row-chevron {
+  grid-row: 1 / span 3;
+  color: var(--ink-2);
+}
+
+/* 狭いとグラスの横に日時と矢印が並びきらないので、矢印を名前の行だけに置き、下の行は幅を全部使う */
+@media (max-width: 400px) {
+  .home-next .next-when,
+  .home-next .home-row-meta {
+    grid-column: 1 / -1;
+  }
+
+  .home-next .home-row-chevron {
+    grid-row: 1;
+  }
+}
+
+/* 自分のリマインダー。行は開く先が無いので、中身はボタンにせず、右に操作を並べる */
+.home-reminder {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding-block: var(--space-1_5);
+}
+
+/* 狭いと操作のボタンが本文を細く折り返させるので、本文が 14em を切るなら操作を下の行へ回す */
+.home-reminder-main {
+  flex: 1 1 14em;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-0_5);
+}
+
+.home-reminder-actions {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  gap: var(--space-1);
+}
+
+.home-reminder-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--soda-deep);
+}
+
+/* 締め切りを過ぎたタスク。レモン色は急ぎの意味なので、ここでもその色にする */
+.home-late {
+  color: var(--lemon-ink);
+  font-weight: 700;
+}
+
+/* 毎日のまとめの設定。狭いカードでは時刻とタイムゾーンを縦に並べる */
+.digest {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.digest-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.digest-field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.digest-field:last-child {
+  flex: 1 1 180px;
+}
+
+/* タイムゾーンの名前は長いので、カードの幅を超えないようにする */
+.digest-field .input {
+  max-width: 100%;
+}
+
+/*
+ * 「プロジェクト」のタブ。左に一覧・右に中身。狭い画面ではどちらか1つだけを出す（ProjectsPage.tsx の STACKED と同じ幅）
+ * 主役は中身なので、横に並ぶ幅では中身のほうに地の色を付け、その上のカードを白く浮かせる。一覧は左のメニューと同じ白にして、選ぶための場所としてまとめる
+ */
+.shell .main.main-split {
+  max-width: none;
+  padding: 0;
+}
+
+.projects-page {
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+}
+
+/* 中身が長くても、一覧をスクロールの上に残す。一覧が長いときは一覧の中だけを動かす */
+.projects-list {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  height: 100vh;
+  padding: var(--space-8) var(--space-4) 0;
+}
+
+.projects-list[hidden] {
+  display: none;
+}
+
+.projects-list .page-head {
+  margin: 0;
+}
+
+/* 横に並ぶときは、選んだものの名前を主役にする */
+.projects-list h1 {
+  font-size: var(--text-lg);
+}
+
+.projects-list .search-field {
+  flex: none;
+  max-width: none;
+}
+
+/* 一覧の縦の並びにそのまま入れる */
+.pick {
+  display: contents;
+}
+
+.pick-tools {
+  display: grid;
+  flex: none;
+  gap: var(--space-3);
+}
+
+.pick-tools > * {
+  min-width: 0;
+}
+
+.pick-list {
+  min-height: 0;
+  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2) var(--space-6);
+  overflow: auto;
+  outline: none;
+}
+
+.pick-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: var(--space-1_5) var(--space-2_5);
+  border-top: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.pick-item + .pick-item {
+  border-top-color: var(--line);
+}
+
+.pick-item[data-hovered] {
+  background: var(--surface-2);
+}
+
+/* 選んだ行は、左のメニューの選んだものと同じ見せ方にする。地が付くので、上下の線は要らない */
+.pick-item[data-selected] {
+  border-radius: var(--radius-sm);
+  border-top-color: transparent;
+  background: var(--soda-wash);
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.pick-item[data-selected] + .pick-item {
+  border-top-color: transparent;
+}
+
+.pick-item[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.pick-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* お気に入りの印。名前の左端がそろうよう、名前の後ろに付ける */
+.pick-mark {
+  margin-left: var(--space-1_5);
+  vertical-align: -1px;
+  color: var(--soda-deep);
+}
+
+/* イベントの印。残り時間などの塗った印と見分けるため、線で囲む */
+.event-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1_5);
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  color: var(--soda-deep);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/*
+ * 行のボタン。乗せる・キーボードで移る・メニューを開いているあいだ、残り時間に代えて出す
+ * 横に足すと名前の幅が変わって折り返しが動くので、同じ場所に重ねる
+ * visibility で隠すと矢印で移れなくなるので、透明にする
+ */
+.pick-actions {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  display: inline-flex;
+  opacity: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pick-actions .icon-button {
+  width: var(--icon-button-sm);
+  height: var(--icon-button-sm);
+}
+
+.pick-item[data-focus-visible] .pick-actions,
+.pick-item:has(.pick-actions :is([data-focus-visible], [aria-expanded="true"])) .pick-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pick-item:has(.pick-actions :is([data-focus-visible], [aria-expanded="true"])) .pick-side,
+.pick-item[data-focus-visible]:has(.pick-actions) .pick-side {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .pick-item:hover .pick-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .pick-item:hover:has(.pick-actions) .pick-side {
+    visibility: hidden;
+  }
+}
+
+/* 指で使う画面では出せないので、置かない。同じ操作は開いた先にある */
+@media (hover: none) {
+  .pick-actions {
+    display: none;
+  }
+}
+
+.pick-side {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  /* 確認待ちと残り時間が並ぶと名前が細くなるので、狭ければ2段にする */
+  max-width: 45%;
+}
+
+.pick-when {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.pick-item .badge {
+  flex: none;
+  font-weight: 400;
+}
+
+.pick-empty {
+  padding: var(--space-2) var(--space-2_5);
+  overflow-wrap: anywhere;
+}
+
+/* 見る対象の切り替え。1つだけ選ぶので、つながった1本の帯にして、いくつも選べるものと見分ける */
+.scopes {
+  display: flex;
+  flex: none;
+  padding: var(--space-0_5);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.scope {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--icon-button-sm);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.scope[data-hovered] {
+  color: var(--soda-deep);
+}
+
+.scope > .mark {
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.scope[data-selected] {
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.scope[data-focus-visible] {
+  outline: var(--focus-ring);
+}
+
+.scope-count {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.pick-options {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.pick-sort {
+  min-width: 0;
+  min-height: var(--icon-button-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.pick-joined {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1_5);
+  min-height: var(--icon-button-sm);
+  cursor: pointer;
+}
+
+.pick-section {
+  padding: var(--space-4) var(--space-2_5) var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* いちばん上のお気に入り。下に続く行には見出しが無いので、どこまでがお気に入りかを線で示す */
+.pick-pinned > .pick-section {
+  padding-top: var(--space-1);
+}
+
+.pick-pinned .pick-section .pick-mark {
+  margin: 0 var(--space-1) 0 0;
+}
+
+.pick-pinned:not(:last-child) {
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.favorite {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.favorite.on {
+  color: var(--soda-deep);
+}
+
+.favorite.on svg,
+.pick-mark.filled {
+  fill: var(--soda-deep);
+}
+
+/* --view-ground は、上に残す見出しの地。流れてくる中身を隠すため、後ろと同じ色にする */
+.projects-content {
+  --view-ground: var(--surface);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  /* 地は画面の端まで敷き、中身だけを 1120px までにする */
+  padding: var(--space-8) max(var(--space-10), 100% - 1160px) var(--space-8) var(--space-10);
+}
+
+/*
+ * 横に並ぶ幅だけ、中身に地の色を付ける。1つずつ出す幅では見分ける相手が無いので、ほかの画面と同じ白のままにする
+ */
+@media (min-width: 1100px) {
+  .projects-content {
+    background: var(--pane);
+    --view-ground: var(--pane);
+    /* 薄い地のカード（チーム・メンバー・タスクの行・開いた欄）は、色の付いた地の上では白にして浮かせる */
+    --surface-2: var(--surface);
+    --muted: var(--pane-muted);
+    --line: var(--pane-line);
+    --hover: var(--pane-hover);
+  }
+
+  /* 淡いソーダ色は地に溶けるので、地の上に直に置くものは白にする。白いカードの中の印は元の色のまま */
+  .projects-content .next:not(.soon, .overdue),
+  .projects-content .title-menu[data-hovered],
+  .projects-content .title-menu[aria-expanded="true"],
+  .projects-content .place-button:hover,
+  .projects-content .badge:not(.soon, .overdue) {
+    background: var(--surface);
+  }
+
+  .projects-content .task-box .badge:is(.waiting, .ended) {
+    background: var(--off);
+  }
+
+  .projects-content .task-loose .task-add:is(:hover, [aria-expanded="true"]) {
+    --add-ground: var(--surface);
+  }
+
+  .projects-content .badge.blank {
+    background: none;
+  }
+
+  .projects-content
+    :is(.team-card, .pool, .task-box, .task-item, .task-person, .panel)
+    .badge:not(.soon, .overdue, .waiting, .ended, .blank) {
+    background: var(--soda-wash);
+  }
+}
+
+/* 中の段組みを、画面ではなくここの幅で変える。左の一覧の有る無しで、同じ画面の幅でも使える幅が変わるため */
+.detail {
+  container: detail / inline-size;
+  min-width: 0;
+  /* 上で欄が開くと、ブラウザが見ている所を保とうとしてスクロールし、開いた欄が残した見出しの下に隠れる */
+  overflow-anchor: none;
+}
+
+.detail-back {
+  flex: none;
+  margin-left: calc(var(--space-2) * -1);
+  color: var(--ink-2);
+}
+
+/*
+ * 名前と、締め切り・タスク・チームの切り替え。スクロールしても上に残す
+ * 流れてくる中身が左右の端から見えないよう、地を少し外まで敷く
+ */
+.view-head {
+  position: var(--keep);
+  top: 0;
+  z-index: 5;
+  margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
+  padding: var(--space-3) var(--space-2) 0;
+  background: var(--view-ground);
+}
+
+/* 中身が短いときも、下の余白から左右に払えるようにする（ui/swipe.ts）。引く分は上下のタブと余白で、足りないと空のスクロールが増える */
+@media (max-width: 1099px) {
+  .view-root {
+    min-height: calc(100vh - 200px);
+  }
+
+  /* 左右に払ったときに、ブラウザが前のページへ戻らないようにする */
+  html:has(.projects-page) {
+    overscroll-behavior-x: none;
+  }
+}
+
+/* Tab で移った先が、残した見出しの下に隠れないようにする */
+html:has(.projects-page) {
+  scroll-padding-top: 160px;
+}
+
+.view-tabs {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.view-tab {
+  margin-bottom: -1px;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  outline: none;
+}
+
+.view-tab[data-hovered] {
+  color: var(--soda-deep);
+}
+
+.view-tab[data-selected] {
+  color: var(--soda-deep);
+  font-weight: 600;
+}
+
+.view-tab[data-focus-visible] {
+  outline: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.view-panel {
+  margin-top: var(--space-4);
+  outline: none;
+}
+
+.view-panel[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* 最初に来る段組みの上は、見出しとの余白だけで足りる */
+.view-panel > div > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 1099px) {
+  .projects-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-list {
+    position: static;
+    height: auto;
+    min-height: 100vh;
+    --page-pad: var(--space-6);
+    padding: var(--page-pad);
+  }
+
+  .projects-list h1 {
+    font-size: var(--text-2xl);
+  }
+
+  /* 絞り込みと検索は、一覧をスクロールしても残す。見出しと「新規作成」は流す */
+  .pick-tools {
+    position: var(--keep);
+    top: 0;
+    z-index: 5;
+    gap: var(--space-2);
+    /* お気に入りの下の帯は画面の端まであるので、端まで隠す */
+    margin-inline: calc(var(--page-pad) * -1);
+    padding: var(--space-2) var(--page-pad);
+    background: var(--surface);
+  }
+
+  .scope {
+    min-height: var(--control-h);
+    padding-block: var(--space-2);
+  }
+
+  /* 戻るボタンと名前を1行に並べる。長い名前は2行までにして、残す高さを抑える */
+  .project-head {
+    flex-wrap: nowrap;
+  }
+
+  .project-head h2 {
+    font-size: var(--text-xl);
+  }
+
+  .title-menu {
+    display: flex;
+    align-items: center;
+  }
+
+  .title-menu-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .title-menu-mark {
+    flex: none;
+  }
+
+  .view-tabs {
+    margin-top: var(--space-1);
+  }
+
+  .projects-content {
+    padding: var(--space-6);
+  }
+
+  /* 一覧だけを出しているときは、空の中身が場所を取らないようにする */
+  .projects-content:empty {
+    display: none;
+  }
+
+  /* 指で押す幅では、行を高くし、区切りの線も濃くする */
+  .pick-item {
+    min-height: 52px;
+  }
+
+  /* 一覧はページごとスクロールするので、ここでは切り取らない。お気に入りの下の帯を画面の端まで出すため */
+  .pick-list {
+    --line: var(--line-strong);
+    overflow: visible;
+  }
+
+  /* 行の間の線も濃いので、線では行の区切りと見分けられない。お気に入りの下は、画面の端から端までの帯にする */
+  .pick-pinned:not(:last-child) {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .pick-pinned:not(:last-child)::after {
+    content: "";
+    display: block;
+    height: var(--space-2);
+    margin: var(--space-2) calc(var(--page-pad) * -1);
+    border-block: 1px solid var(--line);
+    background: var(--pane);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-list {
+    --page-pad: var(--space-4);
+  }
+
+  .projects-content {
+    padding: var(--space-4);
+  }
+}
+
+/* .main の余白を外しているので、下のナビの分はここで空ける */
+@media (max-width: 480px) {
+  .projects-list,
+  .projects-content {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}

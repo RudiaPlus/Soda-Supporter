@@ -1,0 +1,160 @@
+{
+  "command": {
+    "project": {
+      "name": "プロジェクト",
+      "description": "プロジェクトとカウントダウンボード"
+    },
+    "projectOption": {
+      "name": "プロジェクト",
+      "description": "省略すると、このチャンネルのプロジェクト"
+    },
+    "create": {
+      "name": "作成",
+      "description": "プロジェクトを作成し、このチャンネルにカウントダウンボードを投稿する"
+    },
+    "nameOption": {
+      "name": "名前",
+      "description": "例: ハッカソン2027"
+    },
+    "board": {
+      "name": "ボード",
+      "description": "このチャンネルにカウントダウンボードを再投稿する"
+    },
+    "visibility": {
+      "name": "公開範囲",
+      "description": "プロジェクトを見られる人を変更する"
+    },
+    "who": {
+      "name": "見られる人",
+      "description": "Web とコマンドで見られる人"
+    },
+    "end": {
+      "name": "終了",
+      "description": "プロジェクトを終了して、お知らせを止める"
+    },
+    "calendar": {
+      "name": "カレンダー",
+      "description": "締め切りをカレンダーアプリで購読する URL を表示する"
+    },
+    "renew": {
+      "name": "作り直す",
+      "description": "新しい URL にして、前の URL を使えなくする"
+    },
+    "deadline": {
+      "name": "締め切り",
+      "description": "締め切りを追加・管理する"
+    },
+    "add": {
+      "name": "追加",
+      "description": "締め切りを追加する"
+    },
+    "what": {
+      "name": "内容",
+      "description": "例: アルファ版の提出"
+    },
+    "when": {
+      "name": "いつ",
+      "description": "例: 12/20 / 来週の金曜日（時刻を省くと23:59）"
+    },
+    "about": {
+      "name": "提出物の説明",
+      "description": "何を提出すれば完了か（任意）"
+    },
+    "list": {
+      "name": "一覧",
+      "description": "締め切りを見る・完了にする・取り消す"
+    }
+  },
+  "notFound": "「{{name}}」という進行中のプロジェクトが見つかりませんでした。候補から選んでください。",
+  "none": "見られるプロジェクトがありません。Discordボードの「プロジェクトに参加」から参加するか、`/プロジェクト 作成` で新しく作れます。",
+  "many": "プロジェクトが複数あります。「プロジェクト」の欄で選んでください。",
+  "calendarNeedsWeb": "カレンダーの購読には Web の設定が必要です。Bot を動かしている人に `SODA_WEB_BASE_URL` の設定を頼んでください。",
+  "cannotRenew": "URL を作り直せるのは、プロジェクトを作った人とサーバーの管理者だけです。",
+  "duplicate": "「{{name}}」というプロジェクトがすでにあります。別の名前にしてください。",
+  "created": "「{{name}}」を作成しました。\n-# 締め切りはボードの「締め切りを追加」か `/締め切り 追加` で登録できます",
+  "visibility": {
+    "members": "メンバーのみ",
+    "public": "サーバーの全員"
+  },
+  "visibilitySet": {
+    "members": "「{{name}}」を、メンバーだけが見られるようにしました。",
+    "public": "「{{name}}」を、サーバーの全員が見られるようにしました。"
+  },
+  "cannotSetVisibility": "公開範囲を変更できるのは、プロジェクトを作った人とサーバーの管理者だけです。",
+  "cannotEnd": "プロジェクトを終了できるのは、作った人とサーバーの管理者だけです。",
+  "ended": "「{{name}}」を終了しました。\n-# ボードは残し、締め切りのお知らせは止めました",
+  "endedNotice": "このプロジェクトは終了しています。",
+  "deadlineClosed": {
+    "done": "この締め切りは、すでに完了しています。",
+    "cancelled": "この締め切りは取り消されています。",
+    "deleted": "この締め切りは削除されています。"
+  },
+  "reopenDeadline": "未完了に戻す",
+  "deadlineReopened": "締め切り「{{title}}」を、<@{{userId}}> さんが未完了に戻しました。",
+  "notDone": "この締め切りは完了になっていません。",
+  "reopen": "再開",
+  "reopened": "「{{name}}」を再開しました。締め切りのお知らせも再開します。",
+  "notEnded": "このプロジェクトは終了していません。",
+  "cannotReopen": "プロジェクトを再開できるのは、作った人とサーバーの管理者だけです。",
+  "cannotCancel": "締め切りを取り消せるのは、追加した人・プロジェクトを作った人・サーバーの管理者だけです。",
+  "fizz": "{{bar}} 残り {{percent}}%",
+  "when": "{{at}}（{{relative}}）",
+  "addDeadline": "締め切りを追加",
+  "manage": "締め切りを完了・取り消す",
+  "boardTitle": "### ⏳ {{name}}",
+  "boardTitleEnded": "### ⏳ {{name}}（終了）",
+  "overdueHeading": "**⚠️ 締め切りを過ぎています**",
+  "overdueItem": "・**{{title}}** {{relative}}",
+  "more": "-# ほか {{count}} 件",
+  "overdueHint": "-# 終わっていたら「締め切りを完了・取り消す」から完了にしてください",
+  "next": "**次の締め切り：{{title}}**",
+  "allDone": "締め切りはすべて完了しました。",
+  "noDeadlines": "まだ締め切りはありません。「締め切りを追加」から登録できます。",
+  "laterHeading": "**このあとの締め切り**",
+  "laterItem": "・{{title}} {{when}}",
+  "recentlyDone": "-# ✅ 最近完了した締め切り：{{titles}}",
+  "done": "完了にする",
+  "openBoard": "ボードを見る",
+  "offset": {
+    "now": "締め切りの時間です",
+    "weeks": "あと{{count}}週間",
+    "days": "あと{{count}}日",
+    "hours": "あと{{count}}時間",
+    "minutes": "あと{{count}}分"
+  },
+  "alertHeading": "### {{icon}} {{offset}}：{{title}}",
+  "ofProject": "{{name}} の締め切り",
+  "doneHeading": "### ✅ 完了：{{title}}",
+  "doneBy": "{{name}} の締め切り\n-# <@{{userId}}> さんが完了にしました ・ {{line}}",
+  "addedHeading": "### ⏳ 締め切りを追加しました",
+  "addedAlert": "-# 近づいたら <#{{channelId}}> でお知らせします",
+  "addedTitle": "**{{title}}**（{{project}}）",
+  "wrongCancel": "日時が違うので取り消す",
+  "modalTitle": "締め切りを追加（{{name}}）",
+  "modalWhat": "内容",
+  "modalWhatPlaceholder": "例: アルファ版の提出",
+  "modalWhen": "いつ",
+  "modalWhenDescription": "時刻を省くと、その日の 23:59 になります",
+  "modalAbout": "提出物の説明",
+  "modalAboutPlaceholder": "例: 実行ファイルと、操作の説明",
+  "modalWhenPlaceholder": "例: 12/20 / 来週の金曜日 / 月末 18時",
+  "managerHeading": "### ⏳ {{name}} の締め切り",
+  "managerEmpty": "未完了の締め切りはありません。",
+  "managerItem": "**{{title}}**\n{{when}}",
+  "cancelPlaceholder": "締め切りを取り消す…",
+  "managerShown": "近い順に {{count}} 件を表示しています ・ ",
+  "managerNote": "-# {{more}}取り消せるのは、追加した人・プロジェクトを作った人・サーバーの管理者です",
+  "calendar": {
+    "renewed": "URL を作り直しました。前の URL はもう使えません。",
+    "localOnly": "⚠️ この URL は、Bot を動かしている PC でしか開けません。`SODA_WEB_BASE_URL` に外部から開ける URL を設定すると、Google カレンダーなどでも使えます。",
+    "paste": "Apple・Outlook などでは「URL で購読」「Web から追加」にこの URL を貼り付けます。",
+    "heading": "### 🗓️ {{name}} の締め切りをカレンダーに表示する",
+    "google": "Google カレンダーに追加",
+    "note": "-# 締め切りの変更は自動で反映されます（Google は数時間かかることがあります）・URL を知っている人は誰でも見られます。広まったら `/プロジェクト カレンダー 作り直す:True`"
+  },
+  "ics": {
+    "name": "{{name}}（ソーダ）",
+    "description": "ソーダに登録した締め切り",
+    "done": "{{title}}（完了）"
+  }
+}

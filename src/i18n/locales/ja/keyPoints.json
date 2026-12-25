@@ -1,0 +1,20 @@
+{
+  "command": {
+    "add": "要点に追加",
+    "list": { "name": "要点", "description": "このチャンネルの要点を見る・共有する" }
+  },
+  "addHint": "-# メッセージを右クリック →「アプリ」→「要点に追加」で増やせます",
+  "point": "**・{{note}}**\n-# <@{{authorId}}> ・ [元の発言]({{url}}) ・ {{date}}",
+  "boardHeading": "### 📌 このチャンネルの要点",
+  "empty": "まだ要点はありません。\n{{hint}}",
+  "more": "\n-# ほか {{rest}} 件（新しい順に {{shown}} 件を表示）",
+  "modalTitle": "要点に追加",
+  "modalLabel": "メモ",
+  "modalDescription": "あとで見返したときに分かる一言にします。元の発言から書き換えられます",
+  "added": "📌 {{line}}（このチャンネルの要点: {{total}} 件）",
+  "show": "要点を見る",
+  "share": "チャンネルに共有する",
+  "removePlaceholder": "要点から外す…",
+  "gone": "この要点はすでに外されています。",
+  "cannotRemove": "要点を外せるのは、追加した人とメッセージの管理権限がある人だけです。"
+}

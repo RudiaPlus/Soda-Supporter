@@ -1,0 +1,37 @@
+{
+  "intlLocale": "ja-JP",
+  "dateTime": "{{month}}月{{day}}日({{weekday}}) {{hour}}:{{minute}}",
+  "timeZone": "{{name}}（{{utc}}）",
+  "timeZoneUtc": "協定世界時（UTC）",
+  "relative": {
+    "future": {
+      "days": "あと{{count}}日",
+      "hours": "あと{{count}}時間",
+      "minutes": "あと{{count}}分"
+    },
+    "past": {
+      "days": "{{count}}日前",
+      "hours": "{{count}}時間前",
+      "minutes": "{{count}}分前"
+    }
+  },
+  "separator": " ・ ",
+  "listSeparator": "・",
+  "featureOff": "このチャンネルでは「{{feature}}」がオフになっています。\n-# `/soda 設定` で切り替えられます",
+  "guildNotAllowed": "このサーバーは登録されていないため、ソーダを使えません。使いたいときは、このソーダを動かしている人に連絡してください。",
+  "guildDeclined": "このソーダは登録したサーバーだけで使えるため、サーバーから退出します。",
+  "dmFailed": "DM を送れませんでした。Discord の設定でサーバーのメンバーからの DM を許可すると届きます。",
+  "unknownButton": "このボタンはもう使えません。`/soda` から開き直してください。",
+  "error": {
+    "permissionIn": "Bot に <#{{channelId}}> の「{{permission}}」の権限が無いため、操作を実行できませんでした。サーバーの管理者が権限を追加すると、使えるようになります。",
+    "permission": "Bot に「{{permission}}」の権限が無いため、操作を実行できませんでした。サーバーの管理者が権限を追加すると、使えるようになります。",
+    "permissionUnnamed": "Bot の権限が足りないため、操作を実行できませんでした。サーバーの管理者に、Bot の権限の確認を頼んでください。",
+    "dm": "Discord の設定で DM が拒否されているため、送信できませんでした。サーバーのメンバーからの DM を許可すると届きます。",
+    "gone": {
+      "message": "Discord のメッセージが削除されているため、操作を実行できませんでした。",
+      "channel": "Discord のチャンネルが削除されているため、操作を実行できませんでした。"
+    },
+    "discord": "Discord が応答しませんでした。Discord 側の問題なので、1分ほど待ってから、もう一度試してください。",
+    "internal": "ソーダでエラーが発生しました（番号: {{id}}）。続くときは、この番号を添えて報告してください。"
+  }
+}

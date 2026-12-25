@@ -1,0 +1,37 @@
+# Fly.io で動かすための設定（docs/deploy.md の「Fly.io」）
+# アプリの名前は書かず、コマンドの -a で渡す。人によって違うため
+
+primary_region = "nrt"
+# メモリが一時的に足りなくなっても、落ちずに遅くなるだけで済むように
+swap_size_mb = 256
+
+[env]
+  SODA_WEB_PORT = "3000"
+  # Fly.io がいつも書き直すヘッダーなので、送る側は接続元を偽れない
+  SODA_WEB_CLIENT_IP_HEADER = "Fly-Client-IP"
+
+[[mounts]]
+  source = "soda_data"
+  destination = "/app/data"
+  initial_size = "1gb"
+  # 写しは毎日自動で取られる。docs/hosted/privacy.md に書いた日数と合わせる
+  snapshot_retention = 30
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # 見る人がいない間もお知らせを送るので、止めない
+  auto_stop_machines = "off"
+  auto_start_machines = false
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    # Web は Discord につながってから開く
+    grace_period = "40s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

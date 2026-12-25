@@ -1,0 +1,19 @@
+name: Release
+
+# 手で起動したときだけ動く。毎コミットでは出さない（docs/deploy.md の「リリース」）
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+# 2回続けて起動しても、同じ版のタグを取り合わないように
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4

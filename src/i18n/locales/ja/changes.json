@@ -1,0 +1,34 @@
+{
+  "heading": "### 📣 {{name}} の変更",
+  "projectRenamed": "プロジェクト名の変更：{{from}} → **{{name}}**",
+  "ended": "終了しました。締め切りのお知らせも止まります。",
+  "reopened": "再開しました。締め切りのお知らせも再開します。",
+  "deadlines": "**締め切り**",
+  "tasks": "**タスクの担当**",
+  "submissions": "**提出**",
+  "deadline": {
+    "added": "・追加：**{{title}}** {{when}}",
+    "moved": "・日時の変更：**{{title}}** {{from}} → {{when}}",
+    "renamed": "・名前の変更：{{from}} → **{{title}}**",
+    "described": "・提出物の説明の変更：**{{title}}**",
+    "done": "・完了：**{{title}}**",
+    "reopened": "・未完了に戻した：**{{title}}**",
+    "cancelled": "・取り消し：**{{title}}**"
+  },
+  "task": {
+    "assigned": "・**{{title}}**　<@{{to}}>",
+    "reassigned": "・**{{title}}**　<@{{from}}> → <@{{to}}>",
+    "unassigned": "・**{{title}}**　<@{{from}}> → 未割り当て",
+    "cancelled": "・取り消し：**{{title}}**　<@{{from}}>"
+  },
+  "submission": {
+    "submitted": "・提出：**{{title}}**　<@{{userId}}>",
+    "resubmitted": "・提出し直し：**{{title}}**　<@{{userId}}>",
+    "review": "確認をお願いします：{{leaders}}"
+  },
+  "more": "-# ほか {{count}} 件",
+  "changedBy": "-# 変更した人：{{users}}",
+  "openWeb": "Web で開く",
+  "boardMoved": "「{{name}}」のボードとお知らせは、<#{{channelId}}> に移りました。",
+  "deleted": "「{{name}}」は削除されました。"
+}

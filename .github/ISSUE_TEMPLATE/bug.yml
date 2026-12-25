@@ -1,0 +1,56 @@
+name: 不具合の報告 / Bug report
+description: 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: あなたはどちらですか
+      options:
+        - ソーダを使っている人
+        - ソーダを自分で動かしている人
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか
+      description: 見えたもの・出たメッセージ。スクリーンショットがあれば貼ってください（トークンや個人の情報は消してください）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現する手順
+      placeholder: |
+        1. /リマインド で「明日の15時」と入れる
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 本当はどうなってほしかったか
+  - type: input
+    id: where
+    attributes:
+      label: どこで
+      description: Discord（PC・スマホ）、Web ダッシュボード（ブラウザ名）など
+  - type: input
+    id: error-id
+    attributes:
+      label: エラーの番号
+      description: 「ソーダの中でエラーが起きました（番号 ...）」と出たとき、その番号
+      placeholder: E-7K3Q
+  - type: textarea
+    id: report
+    attributes:
+      label: 報告用の情報
+      description: Discord の `/soda つかいかた` の下か、Web のメニューの「報告用の情報」を貼ってください
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: ログ（ソーダを自分で動かしている人）
+      description: エラーの番号でログを探し、その行と続きを貼ってください。トークンや個人の情報は消してください
+      render: text

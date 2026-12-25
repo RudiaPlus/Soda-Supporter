@@ -1,0 +1,8 @@
+{
+  // 画面の部品のテスト。部品と同じブラウザ用の型で調べ、vitest の型だけ足す
+  "extends": "../../../src/web/client/tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [".", "../../../src/web/client", "../../../src/i18n/i18next.d.ts"]
+}
