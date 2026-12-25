@@ -2,6 +2,7 @@ import {
   ChannelType,
   type Client,
   type Guild,
+  type GuildBasedChannel,
   type GuildMember,
   PermissionFlagsBits,
 } from 'discord.js'
@@ -87,6 +88,13 @@ const TEXT_LIKE = new Set<ChannelType>([
   ChannelType.GuildForum,
 ])
 
+// Discord の CHANNEL_OBFUSCATED。discord.js にはまだ名前が無い
+const OBFUSCATED = 1 << 17
+
+/** Bot が見られないチャンネルは、名前が「___hidden___」に置き換わって届く。選んでも使えないので除く */
+const visibleChannels = (guild: Guild): GuildBasedChannel[] =>
+  [...guild.channels.cache.values()].filter((channel) => !channel.flags.has(OBFUSCATED))
+
 // 同じ人をもう一度 Discord に確かめるまでの間。1つの画面を開くだけで何度も確かめるので、毎回聞くと回数の制限にかかる
 export const MEMBER_FRESH_MS = 30_000
 // Discord に聞けないとき、前に確かめた結果を使い続ける長さ。短い障害で、見ていた画面が消えないようにする
@@ -162,8 +170,7 @@ export function clientDirectory(
     channels(guildId) {
       const guild = guildOf(guildId)
       if (!guild) return []
-      // Collection の flatMap は Collection を返す決まりなので、配列にしてから絞る
-      return [...guild.channels.cache.values()].flatMap((channel): ChannelSummary[] => {
+      return visibleChannels(guild).flatMap((channel): ChannelSummary[] => {
         const kind: ChannelKind | undefined =
           channel.type === ChannelType.GuildCategory
             ? 'category'
@@ -214,7 +221,7 @@ export function clientDirectory(
       const guild = guildOf(guildId)
       if (!guild) return []
       const me = guild.members.me
-      return [...guild.channels.cache.values()].flatMap((channel): TeamChannelOption[] => {
+      return visibleChannels(guild).flatMap((channel): TeamChannelOption[] => {
         const kind: ChannelPlace | undefined =
           channel.type === ChannelType.GuildText || channel.type === ChannelType.GuildAnnouncement
             ? 'text'
