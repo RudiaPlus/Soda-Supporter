@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: 脆弱性の報告 / Security
     url: https://docs.github.com/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
-    about: 脆弱性は公開の Issue にせず、Security タブの非公開の報告で知らせてください（SECURITY.md）
+    about: 脆弱性は公開の Issue に書かず、Security タブの非公開の報告機能で報告してください（SECURITY.md）
