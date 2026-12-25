@@ -1,21 +1,21 @@
 name: 不具合の報告 / Bug report
-description: 思ったとおりに動かないとき
+description: ソーダが正しく動作しないときに使います
 labels: [bug]
 body:
   - type: dropdown
     id: role
     attributes:
-      label: あなたはどちらですか
+      label: ソーダの使い方
       options:
-        - ソーダを使っている人
-        - ソーダを自分で動かしている人
+        - ほかの人が動かしているソーダを使っている
+        - ソーダを自分で動かしている
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: 何が起きたか
-      description: 見えたもの・出たメッセージ。スクリーンショットがあれば貼ってください（トークンや個人の情報は消してください）
+      label: 起きたこと
+      description: 画面の状態や、表示されたメッセージを書いてください。スクリーンショットも添付できます。トークンや個人情報は消してください
     validations:
       required: true
   - type: textarea
@@ -23,34 +23,34 @@ body:
     attributes:
       label: 再現する手順
       placeholder: |
-        1. /リマインド で「明日の15時」と入れる
+        1. /リマインド で「明日の15時」と入力する
         2. ...
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: 本当はどうなってほしかったか
+      label: 期待した動作
   - type: input
     id: where
     attributes:
-      label: どこで
-      description: Discord（PC・スマホ）、Web ダッシュボード（ブラウザ名）など
+      label: 使っている環境
+      description: Discord（PC・スマホ）、Web ダッシュボード（ブラウザの名前）など
   - type: input
     id: error-id
     attributes:
       label: エラーの番号
-      description: 「ソーダの中でエラーが起きました（番号 ...）」と出たとき、その番号
+      description: 「ソーダの中でエラーが起きました（番号 ...）」と表示された場合は、その番号を書いてください
       placeholder: E-7K3Q
   - type: textarea
     id: report
     attributes:
       label: 報告用の情報
-      description: Discord の `/soda つかいかた` の下か、Web のメニューの「報告用の情報」を貼ってください
+      description: Discord の `/soda つかいかた` の下か、Web のメニューにある「報告用の情報」を貼り付けてください
       render: text
   - type: textarea
     id: log
     attributes:
-      label: ログ（ソーダを自分で動かしている人）
-      description: エラーの番号でログを探し、その行と続きを貼ってください。トークンや個人の情報は消してください
+      label: ログ（ソーダを自分で動かしている場合）
+      description: ログをエラーの番号で検索し、その行と続きを貼り付けてください。トークンや個人情報は消してください
       render: text

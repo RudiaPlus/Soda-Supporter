@@ -13,7 +13,7 @@ import tasks from './ja/tasks.json' with { type: 'json' }
 import voice from './ja/voice.json' with { type: 'json' }
 import web from './ja/web.json' with { type: 'json' }
 
-// 画面の文字の一覧。日本語（ja）が元で、他の言語は同じ形のファイルを足す（CONTRIBUTING.md の「翻訳を足す」）
+// 画面の文字の一覧。日本語（ja）が元で、他の言語は同じ形のファイルを足す（CONTRIBUTING.md の「翻訳を追加する」）
 // 言語を足したら resources に並べる。サーバーの設定に言語の選択が自動で出る
 
 const ja = {

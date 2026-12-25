@@ -9,7 +9,7 @@
 Soda is a Discord bot that keeps deadlines, tasks, and teams together inside Discord. You can do the same things from its web dashboard. It is made for long projects with several deadlines, such as a game jam or hackathon that runs for months.
 
 > [!NOTE]
-> Soda's messages, its dashboard, and most of the documentation are in Japanese only for now. Command names and descriptions appear in English unless your Discord is set to Japanese. All on-screen text lives in translation files, so [adding a language](CONTRIBUTING.md#翻訳を足す) is mostly a matter of translating JSON.
+> Soda's messages, its dashboard, and most of the documentation are in Japanese only for now. Command names and descriptions appear in English unless your Discord is set to Japanese. All on-screen text lives in translation files, so [adding a language](CONTRIBUTING.md#翻訳を追加する) is mostly a matter of translating JSON.
 
 ![The task screen of the web dashboard. Projects are listed on the left, and submissions and tasks are grouped by deadline on the right](docs/guides/images/join-and-work/tasks.png)
 
