@@ -1,6 +1,6 @@
 {
   "name": "soda-supporter",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Discord でプロジェクトを管理し、チーム制作やイベント運営までサポートする Bot「ソーダ」",
   "license": "MIT",
