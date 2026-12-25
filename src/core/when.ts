@@ -9,8 +9,7 @@ import { DEFAULT_TIME_ZONE, offsetMinutes } from '../utils/time.ts'
  * 予定合わせの候補で、補った時刻をあたかも決まっているかのように見せないため
  */
 export type WhenResult =
-  | { ok: true; at: Date; exactTime: boolean }
-  | { ok: false; reason: 'unparsed' | 'past' }
+  { ok: true; at: Date; exactTime: boolean } | { ok: false; reason: 'unparsed' | 'past' }
 
 /**
  * 時刻が書かれていない日付をどう補うか

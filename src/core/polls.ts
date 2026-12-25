@@ -44,8 +44,7 @@ export const CANDIDATES_MAX = 10
 export const CANDIDATE_LABEL_MAX = 80
 
 export type CandidateLines =
-  | { ok: true; labels: string[] }
-  | { ok: false; reason: 'too-few' | 'too-many' | 'too-long' }
+  { ok: true; labels: string[] } | { ok: false; reason: 'too-few' | 'too-many' | 'too-long' }
 
 /** 1行に1つの候補を読み取る。空行と重複は除く */
 export function splitCandidates(text: string): CandidateLines {
