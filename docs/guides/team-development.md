@@ -1,80 +1,113 @@
 # チームで開発する準備をする
 
-Unity のプロジェクトを GitHub に置いて、チームの全員で作れるようにするまでの手順です。Git を初めて使う人に向けて書いています
+GitHub を使って、Unity のプロジェクトをチームで共有するまでの手順です。Git を初めて使う人を対象にしています。ダウンロードの時間を除いて、30分ほどかかります。
 
-- **かかる時間:** 30分ほど（ダウンロードを待つ時間は除く）
-- **始める前に必要なもの:** 全員分の [GitHub のアカウント](https://docs.github.com/ja/get-started/start-your-journey/creating-an-account-on-github)と [GitHub Desktop](https://docs.github.com/ja/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop)。全員が同じバージョンの Unity
+始める前に、チームの全員が次のものを用意してください。
 
-この説明に出てくる言葉は、次の5つです
+- [GitHub のアカウント](https://docs.github.com/ja/get-started/start-your-journey/creating-an-account-on-github)
+- [GitHub Desktop](https://docs.github.com/ja/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop)
+- Unity（全員が同じバージョン）
 
-| 言葉       | 意味                                                               |
-| ---------- | ------------------------------------------------------------------ |
-| リポジトリ | プロジェクトのファイルと、変更の記録を置く場所                     |
-| クローン   | GitHub のリポジトリを、自分のパソコンに取り込むこと。最初の1回だけ |
-| コミット   | 変更に名前を付けて、自分のパソコンに記録すること                   |
-| プッシュ   | コミットを GitHub に送ること                                       |
-| プル       | ほかの人の変更を、GitHub から受け取ること                          |
+## 用語
 
-## 用意する（チームで1人）
+| 用語       | 意味                                                   |
+| ---------- | ------------------------------------------------------ |
+| リポジトリ | プロジェクトのファイルと、変更の履歴を保存する場所     |
+| クローン   | GitHub のリポジトリを、自分の PC にコピーすること      |
+| コミット   | ファイルの変更を、説明を付けて自分の PC に記録すること |
+| プッシュ   | コミットを GitHub に送信すること                       |
+| プル       | ほかの人の変更を、GitHub から自分の PC に取り込むこと  |
 
-1. **リポジトリを作ります。** [GitHub の説明](https://docs.github.com/ja/repositories/creating-and-managing-repositories/creating-a-new-repository)のとおりに進めます。作る画面の `.gitignore` の欄では、「Unity」を選びます
+## リポジトリを用意する（チームの1人）
 
-   > [!IMPORTANT]
-   > `.gitignore` は、送らないファイルを決めるものです。無いまま送ると、Unity が自動で作る大量のファイルまで送ってしまい、あとから取り除くのが大変です。**Unity のファイルを送る前に入れます。**
+### 1. リポジトリを作成する
 
-2. **クローンします。** [GitHub の説明](https://docs.github.com/ja/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)のとおりに、GitHub Desktop で取り込みます
+[GitHub の説明](https://docs.github.com/ja/repositories/creating-and-managing-repositories/creating-a-new-repository)に従って、リポジトリを作成します。作成画面の `.gitignore` の項目では、「Unity」を選びます。
 
-3. **Unity のプロジェクトを入れます。** Unity Hub で、クローンしたフォルダの中にプロジェクトを作ります。もう作ってあるなら、Unity を閉じてからフォルダごと移します
+> [!IMPORTANT]
+> `.gitignore` は、GitHub に送信しないファイルを指定するファイルです。設定せずにプッシュすると、Unity が自動で作成した大量のファイルも送信され、後から取り除くのに手間がかかります。
 
-4. **`.gitignore` を移します。** `Assets` のフォルダがある場所と同じところへ動かします。ほかの場所では、送らないファイルを正しく見分けられません。Mac で見えないときは、Finder で Command + Shift + . を押します
+### 2. リポジトリをクローンする
 
-5. **コミットしてプッシュします。** GitHub Desktop の左の一覧に、`Library` で始まるファイルが無いことを確かめます。あれば、手順4の場所を見直します。無ければ、左下に「プロジェクトを追加」のような名前を入れて「Commit to main」を押し、上の「Push origin」を押します
+[GitHub の説明](https://docs.github.com/ja/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)に従って、GitHub Desktop でクローンします。
 
-6. **全員を招待します。** リポジトリの設定から、メンバーの GitHub のユーザー名を追加します（[GitHub の説明](https://docs.github.com/ja/account-and-profile/how-tos/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository)）
+### 3. Unity のプロジェクトを追加する
 
-## 参加する（ほかの全員）
+Unity Hub で、クローンしたフォルダの中にプロジェクトを作成します。すでにプロジェクトがある場合は、Unity を終了してから、プロジェクトのフォルダを移動します。
 
-1. GitHub から届いた招待のメールを開き、招待を受けます
-2. 用意する手順の2と同じように、GitHub Desktop でクローンします
-3. Unity Hub で、クローンしたフォルダの中の、`Assets` があるフォルダを開きます。最初に開くときは、時間がかかります
+### 4. `.gitignore` を移動する
 
-## 毎日の進め方
+`.gitignore` を、`Assets` フォルダと同じ場所に移動します。ほかの場所にあると、送信しないファイルが正しく判定されません。
 
-1. **始める前に受け取ります。** Unity を閉じて、GitHub Desktop の上の「Fetch origin」を押します。「Pull origin」に変わったら、もう一度押します
-2. **作業します。** 終えたら Unity でシーンとプロジェクトを保存します
-3. **送ります。** 左の一覧で、変えたつもりのないファイルが無いかを見ます。左下に何をしたかを書いて「Commit to main」を押し、上の「Push origin」を押します
+Mac で `.gitignore` が表示されない場合は、Finder で Command + Shift + . を押します。
+
+### 5. コミットしてプッシュする
+
+1. GitHub Desktop の左の一覧に、`Library` で始まるファイルがないことを確認します。ある場合は、`.gitignore` の場所を見直します。
+2. 左下に「プロジェクトを追加」などの説明を入力し、「Commit to main」を押します。
+3. 上の「Push origin」を押します。
+
+### 6. メンバーを招待する
+
+[GitHub の説明](https://docs.github.com/ja/account-and-profile/how-tos/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository)に従って、リポジトリの設定からメンバーの GitHub のユーザー名を追加します。
+
+## リポジトリに参加する（ほかのメンバー）
+
+1. GitHub から届いた招待のメールを開き、招待を承認します。
+2. [GitHub の説明](https://docs.github.com/ja/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)に従って、GitHub Desktop でリポジトリをクローンします。
+3. Unity Hub で、クローンしたフォルダの中から、`Assets` フォルダが入っているフォルダを開きます。初めて開くときは、時間がかかります。
+
+## 日々の作業
+
+### 作業を始める前
+
+1. Unity を終了します。
+2. GitHub Desktop の上の「Fetch origin」を押します。
+3. ボタンが「Pull origin」に変わった場合は、もう一度押して、ほかの人の変更を取り込みます。
+
+### 作業が終わった後
+
+1. Unity で、シーンとプロジェクトを保存します。
+2. GitHub Desktop の左の一覧に、変更した覚えのないファイルがないことを確認します。
+3. 左下に変更の内容を入力し、「Commit to main」を押します。
+4. 上の「Push origin」を押します。
 
 > [!TIP]
-> 1つできるたびに送ります。何日分もまとめて送ると、ほかの人の変更とぶつかりやすく、どこで壊れたかも分かりにくくなります
+> 作業が1つ終わるたびにプッシュしてください。数日分をまとめてプッシュすると、ほかの人の変更と競合しやすくなり、不具合の原因も見つけにくくなります。
 
-練習に、自分の名前のフォルダを `Assets` の中に作り、空のシーンを1つ保存して送ってみてください。ほかの人が受け取って見られれば、準備は終わりです
+最初に、全員で練習することをおすすめします。`Assets` の中に自分の名前のフォルダを作り、空のシーンを1つ保存してプッシュします。ほかのメンバーがそのシーンを開ければ、準備は完了です。
 
 ## チームで決めておくこと
 
-- **同じシーンとプレハブを、同時に触らない。** 2人の変更がぶつかると、片方の作業をやり直すことになりがちです。シーンやプレハブごとにソーダのタスクを作り、担当の人だけが触ります
-- **ファイルの移動と名前の変更は、Unity の中でする。** Unity は、ファイルごとに `.meta` という付属のファイルを作ります。エクスプローラーなどで動かすと離れてしまい、絵やスクリプトの参照が外れます（[Unity の説明](https://docs.unity3d.com/ja/current/Manual/AssetMetadata.html)）
-- **大きいファイルは、送る前に相談する。** GitHub は、100 MB を超えるファイルを受け付けません（[GitHub の説明](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github)）。動画や、絵・音の編集用の元データは Google Drive などに置き、書き出したものだけを入れます。どうしても必要なら、送る前に [Git LFS](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage) を設定します。無料で使える量には上限があります
-- **週に1回、全員の変更を合わせて動かす。** 全員が送ったあとに1人が受け取り、最初から最後まで遊びます。締め切りの直前に初めて合わせると、直す時間が足りなくなります
+- **同じシーンとプレハブを、同時に編集しない。** 2人の変更が競合すると、どちらかの作業をやり直すことがあります。シーンやプレハブごとにソーダのタスクを作成し、担当のメンバーだけが編集してください。
+- **ファイルの移動と名前の変更は、Unity の中で行う。** Unity は、ファイルごとに `.meta` という管理用のファイルを作成します。エクスプローラーなどでファイルだけを移動すると、画像やスクリプトの参照が失われます（[Unity の説明](https://docs.unity3d.com/ja/current/Manual/AssetMetadata.html)）。
+- **大きいファイルは、プッシュする前に相談する。** GitHub では、100 MB を超えるファイルをプッシュできません（[GitHub の説明](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github)）。動画や、画像と音の編集用のデータは Google Drive などに保存し、書き出したファイルだけをリポジトリに追加してください。大きいファイルが必要な場合は、プッシュする前に [Git LFS](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage) を設定します。Git LFS を無料で使える量には、上限があります。
+- **週に1回、全員の変更を合わせて動作を確認する。** 全員がプッシュした後に、1人が変更を取り込み、ゲームを最初から最後まで遊びます。締め切りの直前に初めて確認すると、不具合を修正する時間が不足します。
 
-## GitHub の更新を Discord に届ける
+## GitHub の更新を Discord に通知する
 
-だれかがプッシュしたことを、チームのチャンネルに流せます。ソーダではなく、Discord と GitHub の機能を使います
+メンバーがプッシュしたことを、チームのチャンネルに通知できます。ソーダではなく、Discord と GitHub の機能を使います。
 
-1. Discord で、届けたいチャンネルのウェブフックを作り、URL をコピーします（[Discord の説明](https://support.discord.com/hc/ja/articles/228383668)）。作れるのは「ウェブフックの管理」の権限がある人です。無ければ、運営に頼みます
-2. リポジトリを作った人が、GitHub のリポジトリの設定からウェブフックを追加します（[GitHub の説明](https://docs.github.com/ja/webhooks/using-webhooks/creating-webhooks)）。「Payload URL」には、コピーした URL の最後に「/github」を付けて貼り、「Content type」は `application/json` を選びます
+1. [Discord の説明](https://support.discord.com/hc/ja/articles/228383668)に従って、通知するチャンネルのウェブフックを作成し、URL をコピーします。作成には「ウェブフックの管理」の権限が必要です。権限がない場合は、運営に依頼してください。
+2. リポジトリを作成した人が、[GitHub の説明](https://docs.github.com/ja/webhooks/using-webhooks/creating-webhooks)に従って、リポジトリの設定からウェブフックを追加します。設定する値は、次のとおりです。
+
+   | 項目         | 値                                             |
+   | ------------ | ---------------------------------------------- |
+   | Payload URL  | コピーした URL の末尾に「/github」を付けたもの |
+   | Content type | `application/json`                             |
 
 > [!CAUTION]
-> ウェブフックの URL を知っている人は、だれでもそのチャンネルに投稿できます。チャンネルやリポジトリに貼らず、もれたときは Discord でウェブフックを削除して作り直します
+> ウェブフックの URL を知っている人は、だれでもそのチャンネルに投稿できます。URL をチャンネルやリポジトリに書かないでください。ほかの人に知られた場合は、Discord でウェブフックを削除し、新しく作成してください。
 
-## うまくいかないとき
+## うまくいかない場合
 
-| 症状                                     | 試すこと                                                                                                                                                                                                         |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 受け取るときに「conflicts」と出る        | 同じファイルを2人が変えています。もう1人に声をかけ、自分のファイルを別の場所にコピーしてから、どちらの変更を残すかを GitHub Desktop で選びます。シーンとプレハブは、片方を残して、もう片方をやり直すのが確実です |
-| 送れない                                 | 先に「Pull origin」で、ほかの人の変更を受け取ります。それでも送れないときは、100 MB を超えるファイルが入っていないかを確かめます。招待を受けていない人も送れません                                               |
-| 開いたら絵が消え、スクリプトが外れている | `.meta` のファイルが届いていません。変えた人に、`.meta` もコミットしたか、Unity の外でファイルを動かしていないかを確かめてもらいます                                                                             |
+| 症状                                                       | 対処                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| プルするときに「conflicts」と表示される                    | 2人が同じファイルを変更しています。変更した相手に連絡し、自分のファイルを別の場所にコピーしてから、GitHub Desktop でどちらの変更を残すかを選んでください。シーンとプレハブでは、片方の変更を残し、もう片方の作業をやり直す方法が確実です。 |
+| プッシュできない                                           | 先に「Pull origin」を押し、ほかの人の変更を取り込んでください。それでもプッシュできない場合は、リポジトリへの招待を承認していることと、100 MB を超えるファイルがないことを確認してください。                                               |
+| プロジェクトを開くと、画像やスクリプトの参照が失われている | `.meta` ファイルがリポジトリにありません。ファイルを変更した人に、`.meta` もコミットしたことと、Unity の外でファイルを移動していないことを確認してもらってください。                                                                       |
 
-## 次に読むもの
+## 関連するガイド
 
-- タスクを作って担当を決める: [チームに入ってタスクを進める](join-and-work.md)
-- 作ったものを提出する: [提出して確認してもらう](submit-and-review.md)
+- [チームに入ってタスクを進める](join-and-work.md): タスクを作成し、担当を決める手順
+- [提出して確認してもらう](submit-and-review.md): 成果物を提出する手順
