@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -49,5 +49,13 @@ describe('「ライセンス」のページ', () => {
     expect(page.match(/<summary>a</g)).toHaveLength(1)
     expect(page.indexOf('<summary>a<')).toBeLessThan(page.indexOf('<summary>b<'))
     expect(page).toContain('href="/assets/index.css"')
+  })
+
+  it('このページからもアプリとしてインストールできるよう、画面と同じアイコンとマニフェストを指定する', () => {
+    const links = (html: string) =>
+      html.match(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g)
+    const app = links(readFileSync('src/web/client/index.html', 'utf8'))
+    expect(app).toHaveLength(3)
+    expect(links(licensePage(tJa, 'MIT', [], []))).toEqual(app)
   })
 })

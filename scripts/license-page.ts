@@ -85,6 +85,8 @@ export function licensePage(t: T, soda: string, notices: Notice[], styles: strin
     <meta name="theme-color" content="#ffffff" />
     <title>${escapeHtml(t('web:credit.pageTitle'))}</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <script src="/theme.js"></script>
 ${styles.map((file) => `    <link rel="stylesheet" href="/${file}" />`).join('\n')}
   </head>
