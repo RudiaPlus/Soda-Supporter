@@ -185,11 +185,11 @@ export function discordGuildGateway(client: Client<true>): GuildGateway {
     async capabilities(guildId) {
       const guild = await guildOf(guildId)
       const me = guild.members.me ?? (await guild.members.fetchMe())
-      const channels = await guild.channels.fetch()
       const roles = await guild.roles.fetch()
       return {
         missing: TEAM_PERMISSIONS.filter((name) => !me.permissions.has(PermissionFlagsBits[name])),
-        channels: channels.size,
+        // 取得し直すと、Bot が見られないチャンネルが数から漏れる。上限はそれも含めて数えられる
+        channels: guild.channels.cache.filter((channel) => !channel.isThread()).size,
         roles: roles.size,
         topRolePosition: me.roles.highest.position,
         everyoneRoleId: guild.roles.everyone.id,

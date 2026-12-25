@@ -1,5 +1,11 @@
 import type { Client } from 'discord.js'
-import { ChannelType, Collection, PermissionFlagsBits, PermissionsBitField } from 'discord.js'
+import {
+  ChannelFlagsBitField,
+  ChannelType,
+  Collection,
+  PermissionFlagsBits,
+  PermissionsBitField,
+} from 'discord.js'
 import { describe, expect, it, vi } from 'vitest'
 import { clientDirectory, MEMBER_FRESH_MS, MEMBER_GRACE_MS } from '../../src/web/directory.ts'
 
@@ -53,12 +59,13 @@ describe('チームに使える既存のロールとチャンネル', () => {
     permissions: new PermissionsBitField(flags),
     comparePositionTo: (other: { position: number }) => position - other.position,
   })
-  const channel = (id: string, type: ChannelType, flags: bigint[]) => ({
+  const channel = (id: string, type: ChannelType, flags: bigint[], channelFlags = 0) => ({
     id,
     name: id,
     type,
     parentId: null,
     rawPosition: 0,
+    flags: new ChannelFlagsBitField(channelFlags),
     isThread: () => false,
     permissionsFor: () => new PermissionsBitField(flags),
   })
@@ -84,6 +91,8 @@ describe('チームに使える既存のロールとチャンネル', () => {
         channel('private', ChannelType.GuildText, [ManageRoles]),
         channel('voice', ChannelType.GuildVoice, [ViewChannel, Connect, Speak, ManageRoles]),
         channel('forum', ChannelType.GuildForum, text),
+        // Bot が見られないチャンネル（CHANNEL_OBFUSCATED）
+        channel('___hidden___', ChannelType.GuildText, text, 1 << 17),
       ]),
     },
     members: { me: { roles: { highest: role('soda', 5) } } },
@@ -105,6 +114,25 @@ describe('チームに使える既存のロールとチャンネル', () => {
       ['voice', true],
     ])
   })
+})
+
+it('Bot が見られないチャンネルは、本当の名前が分からないので一覧に出さない', () => {
+  const hidden = (id: string, flags: number) => ({
+    id,
+    name: flags ? '___hidden___' : id,
+    type: ChannelType.GuildText,
+    parentId: null,
+    rawPosition: 0,
+    flags: new ChannelFlagsBitField(flags),
+    isThread: () => false,
+  })
+  const cache = new Collection([
+    ['open', hidden('open', 0)],
+    ['secret', hidden('secret', 1 << 17)],
+  ])
+  const guilds = { cache: new Collection([['g', { id: 'g', channels: { cache } }]]) }
+  const directory = clientDirectory({ guilds } as unknown as Client)
+  expect(directory.channels('g').map(({ id }) => id)).toEqual(['open'])
 })
 
 describe('いまの権限の確かめ', () => {
