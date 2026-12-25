@@ -37,8 +37,8 @@ const commandsOf = (text: string) =>
 
 /** 「症状」の列に引用した、画面に出る文 */
 const quotesOf = (text: string) =>
-  [...text.matchAll(/「(.+?。)」と出る/g)].map((match) =>
-    (match[1] as string).replace(/^.*と出る.*「/, ''),
+  [...text.matchAll(/「(.+?。)」と表示される/g)].map((match) =>
+    (match[1] as string).replace(/^.*と表示される.*「/, ''),
   )
 
 it('太字・コマンド・引用を読めている', () => {
