@@ -1,6 +1,6 @@
 # 利用規約
 
-最終更新日: 2027年1月4日  
+最終更新日: 2026年12月25日  
 運用者: RudiaPlus  
 連絡先: rudiarecord@outlook.com
 
