@@ -1,0 +1,9 @@
+{
+  // デモのサイトを Cloudflare Workers で公開するための設定（docs/features/web-dashboard.md の「デモのサイト」）
+  // name は Cloudflare にある Worker の名前と同じにする。違うと、自動のデプロイが失敗する
+  "name": "soda-supporter-demo",
+  "compatibility_date": "2026-12-25",
+  // デプロイの前に自動で実行される。Cloudflare の画面でビルドのコマンドを設定しなくて済むように、ここに書く
+  "build": { "command": "npm run demo:build" },
+  "assets": { "directory": "./dist/demo" }
+}
