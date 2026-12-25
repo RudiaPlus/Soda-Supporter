@@ -37,15 +37,25 @@
   /* スクロールしても上に残す見出しと絞り込み */
   --keep: sticky;
   --radius-sm: 6px;
-  /* ソーダの泡と水面の光。ダークでも白いまま。後ろの面の色に合わせると、黒い泡になる */
+  /* ソーダの泡と水面の光。後ろの面の色に合わせると、ダークで黒い泡になる */
   --fizz: #ffffff;
-  /* 色の続き。ボタンの上の白い字、濃いボタンを押す前、スイッチのオフ、消すなどの重い操作 */
+  /*
+   * ボタンなどの塗りと、その上の字。字や印の色（--soda-deep・--danger）とは分ける
+   * ダークでは、字は明るく、広い塗りは暗くしないと、ボタンだけが光って見えるため
+   */
+  --fill: #16799c;
+  --fill-hover: #11667f;
+  --danger-fill: #a3341f;
+  --danger-fill-hover: #8a2a18;
   --on-soda: #ffffff;
-  --soda-deeper: #11667f;
+  --tooltip: #1f2d33;
+  /* ラベル（.badge・.event-tag）。押せないので、ダークではリンクやボタンの字より控えめにする */
+  --badge-ink: #147496;
+  --badge-wash: #e6f6fb;
+  /* スイッチのオフと、取り消せない操作の字 */
   --switch-off: #e8eef0;
   --switch-off-ink: #7d8d94;
   --danger: #a3341f;
-  --danger-deeper: #8a2a18;
 
   /*
    * 文字の大きさ。新しく書くときは、ここから選ぶ
@@ -119,36 +129,43 @@
 /*
  * ダークの色。data-theme は public/theme.js が付ける
  * 面は、手前にあるものほど明るくする（地 → 欄 → 乗せたとき）。暗い地では影が見えず、重なりが伝わらないため
- * 濃いソーダ色と赤は明るくし、その上の字を暗くする。ライトの濃い色のままでは、暗い面の上の字が読めない
+ * 字と印は明るくし、塗り（--fill）は暗くする。白に近い字と鮮やかな色は暗い所でまぶしいので、読める範囲で抑える
  */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --soda-deep: #5cc6e8;
-  --series: #3a9fcb;
-  --soda-wash: #17394a;
-  --soda-landed: #1f5468;
+  --soda: #2f8fae;
+  --soda-deep: #62b1ca;
+  --series: #3d94b8;
+  --soda-wash: #1a3643;
+  --soda-landed: #1f4d5f;
   --surface: #18242a;
   --surface-2: #111b20;
   --pane: #0e171b;
-  --pane-muted: #8fa2aa;
+  --pane-muted: #8b9da5;
   --pane-line: #2a3a42;
   --pane-hover: #22323a;
   --hover: #22323a;
-  --ink: #e6eff2;
-  --ink-2: #b4c4cb;
-  --muted: #8fa2aa;
+  --ink: #d3dde1;
+  --ink-2: #a9b9c0;
+  --muted: #8b9da5;
   --line: #2a3a42;
   --line-strong: #3d515a;
-  --lemon-wash: #3a3112;
-  --lemon-ink: #f2d978;
+  --lemon-wash: #322c17;
+  --lemon-ink: #b3a062;
+  --badge-ink: #589db3;
+  --badge-wash: #152b36;
   --off: #25343c;
   --loading: rgb(230 239 242 / 9%);
-  --on-soda: #0d2630;
-  --soda-deeper: #86d6ef;
+  --fill: #23687f;
+  --fill-hover: #2a748d;
+  --danger-fill: #8a4033;
+  --danger-fill-hover: #984a3c;
+  --fizz: #cfe3ea;
+  --tooltip: #34474f;
+  --on-soda: #e8f2f5;
   --switch-off: #22313a;
   --switch-off-ink: #7d9099;
-  --danger: #f0907c;
-  --danger-deeper: #f5ab9b;
+  --danger: #dc8f7f;
   --popover-shadow: 0 6px 20px rgb(0 0 0 / 50%);
   --chart-shadow: 0 4px 12px rgb(0 0 0 / 45%);
   --sheet-shadow: 0 -4px 16px rgb(0 0 0 / 50%);
@@ -360,24 +377,24 @@ h3 {
 }
 
 .button.primary {
-  background: var(--soda-deep);
-  border-color: var(--soda-deep);
+  background: var(--fill);
+  border-color: var(--fill);
   color: var(--on-soda);
 }
 
 .button.primary:hover {
-  background: var(--soda-deeper);
+  background: var(--fill-hover);
 }
 
 /* 消すなど、元に戻せない操作を進めるボタン。確認の画面でだけ使う */
 .button.danger {
-  background: var(--danger);
-  border-color: var(--danger);
+  background: var(--danger-fill);
+  border-color: var(--danger-fill);
   color: var(--on-soda);
 }
 
 .button.danger:hover {
-  background: var(--danger-deeper);
+  background: var(--danger-fill-hover);
 }
 
 /*
@@ -788,7 +805,7 @@ h3 {
 }
 
 .dt-day[data-selected] {
-  background: var(--soda-deep);
+  background: var(--fill);
   color: var(--on-soda);
   font-weight: 700;
 }
@@ -1065,7 +1082,7 @@ h3 {
   justify-content: center;
   padding: var(--space-1) var(--space-3);
   border-radius: inherit;
-  background: var(--soda-deep);
+  background: var(--fill);
   color: var(--on-soda);
   font-size: var(--text-base);
   text-align: center;
@@ -1426,8 +1443,8 @@ h3 {
 }
 
 .switch-field[data-selected] .switch {
-  border-color: var(--soda-deep);
-  background: var(--soda-deep);
+  border-color: var(--fill);
+  background: var(--fill);
 }
 
 .switch-field[data-selected] .switch-knob {
@@ -1576,8 +1593,8 @@ h3 {
   padding: var(--space-0_5) var(--space-2_5);
   border-radius: 999px;
   font-size: var(--text-sm);
-  background: var(--soda-wash);
-  color: var(--soda-deep);
+  background: var(--badge-wash);
+  color: var(--badge-ink);
   white-space: nowrap;
 }
 
@@ -4757,7 +4774,7 @@ body:has(.mini-timer) .toast-region {
   max-width: min(320px, calc(100vw - 32px));
   padding: var(--space-1_5) var(--space-2_5);
   border-radius: var(--radius-sm);
-  background: var(--ink);
+  background: var(--tooltip);
   color: var(--on-soda);
   font-size: var(--text-md);
   line-height: 1.5;
@@ -5242,10 +5259,15 @@ body:has(.mini-timer) .toast-region {
   padding: 0 var(--space-1_5);
   border: 1px solid currentcolor;
   border-radius: 4px;
-  color: var(--soda-deep);
+  color: var(--badge-ink);
   font-size: var(--text-sm);
   font-weight: 400;
   white-space: nowrap;
+}
+
+/* 選んだ行の地はラベルの地より明るいので、控えめな字では読みにくい */
+.pick-item[data-selected] .event-tag {
+  color: var(--soda-deep);
 }
 
 /*
@@ -5487,7 +5509,7 @@ body:has(.mini-timer) .toast-region {
   .projects-content
     :is(.team-card, .pool, .task-box, .task-item, .task-person, .panel)
     .badge:not(.soon, .overdue, .waiting, .ended, .blank) {
-    background: var(--soda-wash);
+    background: var(--badge-wash);
   }
 }
 
