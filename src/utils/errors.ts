@@ -5,11 +5,7 @@ import { DiscordAPIError, HTTPError } from 'discord.js'
 
 /** 案内で名前を出す権限。翻訳ファイルの events:permission にある名前 */
 export type NamedPermission =
-  | 'ViewChannel'
-  | 'SendMessages'
-  | 'ManageRoles'
-  | 'ManageChannels'
-  | 'PinMessages'
+  'ViewChannel' | 'SendMessages' | 'ManageRoles' | 'ManageChannels' | 'PinMessages'
 
 export type ErrorCause =
   // Bot の権限が足りない。Discord の返事には権限の名前が無いので、分からないことがある

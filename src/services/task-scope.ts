@@ -26,8 +26,7 @@ export type TaskScope = {
 export type Permissions = { manageGuild: boolean; roleIds: readonly string[] }
 
 export type ScopeResult =
-  | { ok: true; scope: TaskScope }
-  | { ok: false; reason: 'not-found' | 'forbidden' }
+  { ok: true; scope: TaskScope } | { ok: false; reason: 'not-found' | 'forbidden' }
 
 export async function loadTaskScope(
   db: Database,

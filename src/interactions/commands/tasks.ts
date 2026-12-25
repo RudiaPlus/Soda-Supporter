@@ -850,9 +850,7 @@ export const taskSubmitModal: ModalModule = {
 // --- ヘルプを依頼 ---
 
 type HelpInteraction =
-  | ChatInputCommandInteraction
-  | MessageComponentInteraction
-  | ModalSubmitInteraction
+  ChatInputCommandInteraction | MessageComponentInteraction | ModalSubmitInteraction
 
 /** 依頼できるか。だめなら理由を返事にして false。書く前と、書いて送ったあとの両方で確かめる */
 async function helpAllowed(

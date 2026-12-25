@@ -15,8 +15,7 @@ export type ProjectAction =
   | 'delete'
 
 export type ProjectMenuEntry =
-  | { label: string; href: string }
-  | { label: string; action: ProjectAction; danger?: boolean }
+  { label: string; href: string } | { label: string; action: ProjectAction; danger?: boolean }
 
 /**
  * プロジェクトのメニュー。ページの名前と、一覧の行の「…」で同じものを出す
