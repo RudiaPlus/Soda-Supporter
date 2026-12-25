@@ -162,6 +162,8 @@ describe('ポモドーロの3つの形', () => {
     const { container } = show()
     const mini = () => container.querySelector('.mini-timer')?.textContent
     await waitFor(() => expect(mini()).toContain('作業中'))
+    // 画面に出たあとでつながる。待たずに知らせると、前のテストの受け取り口に届く
+    await waitFor(() => expect(opened).toHaveBeenCalled())
     read.mockResolvedValue({ pomodoro: { ...running, phase: 'break' } })
     changed('phase')
     await waitFor(() => expect(mini()).toContain('休憩中'))
