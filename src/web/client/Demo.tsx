@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { REPOSITORY_URL } from '../../config/project.ts'
 import { isDemo } from './demo.ts'
 import { useT } from './i18n.ts'
 import { GuideLink } from './projects/GuideLink.tsx'
@@ -19,7 +20,7 @@ export function DemoNote({ guideUrl }: { guideUrl: string | null }) {
 
 /**
  * デモのデータの Discord や成果物のリンクは、開いても何も無い。押したら開かずに知らせる
- * リンクを隠さないのは、実際と同じ見え方で試してもらうため。使い方のガイドだけは開く
+ * リンクを隠さないのは、実際と同じ見え方で試してもらうため。使い方のガイドと、ソーダのソースコードは開く
  */
 export function useDemoLinks(guideUrl: string | null): void {
   const t = useT()
@@ -29,6 +30,7 @@ export function useDemoLinks(guideUrl: string | null): void {
     const stop = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a') : null
       if (!link || link.origin === location.origin) return
+      if (link.href === REPOSITORY_URL) return
       if (guides && link.href.startsWith(guides.slice(0, -1))) return
       event.preventDefault()
       showToast({ text: t('web:demo.linkStopped') }, 5000)

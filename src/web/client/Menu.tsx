@@ -18,6 +18,7 @@ import { timeZoneLabel } from '../../i18n/format.ts'
 import { type ReportInput, reportText } from '../../i18n/report.ts'
 import type { ApiDigest, ApiGuild, MenuResponse, MeResponse } from '../api-types.ts'
 import { api } from './api.ts'
+import { Credit } from './Credit.tsx'
 import { isDemo } from './demo.ts'
 import { useT } from './i18n.ts'
 import { failureText } from './manage.tsx'
@@ -504,6 +505,7 @@ export function MenuPage({
             <ReportRow menu={menu} />
           </>,
         )}
+      <Credit />
     </section>
   )
 }

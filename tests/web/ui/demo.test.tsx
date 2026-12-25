@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { Credit } from '../../../src/web/client/Credit.tsx'
 import { DemoNote, useDemoLinks } from '../../../src/web/client/Demo.tsx'
 import { AccountRow } from '../../../src/web/client/Menu.tsx'
 import { UiProvider } from '../../../src/web/client/ui/index.ts'
@@ -24,6 +25,7 @@ function Page() {
       <a href="https://discord.com/channels/1/2" target="_blank" rel="noreferrer">
         Discord で開く
       </a>
+      <Credit />
     </>
   )
 }
@@ -59,9 +61,10 @@ describe('デモのサイト', () => {
     expect(screen.queryByRole('button', { name: 'ログアウト' })).toBeNull()
   })
 
-  it('Discord のリンクは開かずに知らせ、ガイドは開く', async () => {
+  it('Discord のリンクは開かずに知らせ、ガイドとソースコードは開く', async () => {
     open()
     expect(opens(/自分でソーダを動かす/)).toBe(true)
+    expect(opens(/GitHub/)).toBe(true)
     expect(opens(/Discord で開く/)).toBe(false)
     expect(await screen.findByText('デモでは、このリンクは開けません。')).toBeTruthy()
   })

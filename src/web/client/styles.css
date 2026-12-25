@@ -404,7 +404,7 @@ h3 {
 
 .welcome {
   max-width: 520px;
-  margin: 64px auto;
+  margin: 64px auto var(--space-4);
   text-align: left;
 }
 
@@ -4557,6 +4557,66 @@ body:has(.mini-timer) .toast-region {
   font-size: var(--text-base);
 }
 
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* めったに押さないので、ほかのリンクより目立たせない */
+.credit a {
+  color: inherit;
+}
+
+/* ログインの画面では、カードの端にそろえる */
+.welcome + .credit {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* 「ライセンス」のページ（scripts/license-page.ts） */
+.header a.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.licenses {
+  max-width: 760px;
+}
+
+.licenses section {
+  margin-top: var(--space-6);
+}
+
+.licenses details {
+  border-bottom: 1px solid var(--line);
+}
+
+.licenses summary {
+  padding: var(--space-2_5) 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.licenses summary .note {
+  margin-left: var(--space-3);
+}
+
+.licenses pre {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .demo-note {
   display: grid;
   gap: var(--space-1);
@@ -4609,6 +4669,11 @@ body:has(.mini-timer) .toast-region {
   .side .side-account {
     padding-top: var(--space-3);
     border-top: 1px solid var(--line);
+  }
+
+  /* 幅が足りず、リンクが1つだけ次の行に落ちるので、リンクどうしをそろえる */
+  .side .credit > span {
+    flex-basis: 100%;
   }
 
   .side .brand {

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { defineConfig, type Plugin } from 'vite'
+import { licensePagePlugin } from './scripts/license-page.ts'
 
 // Web ダッシュボードの画面のビルド設定。出力は dist/web で、Bot と同じサーバー（src/web/server.ts）が配信する
 // React の JSX は Vite に入っている esbuild で変換する。@vitejs/plugin-react の新しい版は Vite 8 と Node 20.19 以上が要るため
@@ -53,5 +54,5 @@ export default defineConfig({
     emptyOutDir: true,
   },
   esbuild: { jsx: 'automatic' },
-  plugins: [homeIcons()],
+  plugins: [homeIcons(), licensePagePlugin()],
 })
