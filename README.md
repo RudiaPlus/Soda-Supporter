@@ -10,6 +10,8 @@
 
 ![Web のタスクの画面。左にプロジェクトの一覧、右に締め切りごとの提出物とタスクが並んでいる](docs/guides/images/join-and-work/tasks.png)
 
+Web ダッシュボードは、[デモのサイト](https://soda-supporter-demo.rudiaplus.workers.dev/)で試せます。Discord へのログインは必要ありません。変更した内容は、再読み込みすると元に戻ります。
+
 ## できること
 
 **プロジェクトを管理する**

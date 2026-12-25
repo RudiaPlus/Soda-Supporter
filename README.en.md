@@ -13,6 +13,8 @@ Soda is a Discord bot that keeps deadlines, tasks, and teams together inside Dis
 
 ![The task screen of the web dashboard. Projects are listed on the left, and submissions and tasks are grouped by deadline on the right](docs/guides/images/join-and-work/tasks.png)
 
+You can try the web dashboard on the [demo site](https://soda-supporter-demo.rudiaplus.workers.dev/) (in Japanese). You do not need to log in to Discord, and reloading the page resets your changes.
+
 ## Features
 
 **Manage projects**
