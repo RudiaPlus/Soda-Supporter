@@ -12,6 +12,14 @@ updates:
       # Node 20.10 でも動かすため、次の大きな版は手で確かめてから上げる（docs/constraints.md の Web）
       - dependency-name: vite
         update-types: [version-update:semver-major]
+      - dependency-name: hono
+        update-types: [version-update:semver-major]
+      - dependency-name: vitest
+        update-types: [version-update:semver-major]
+      - dependency-name: jsdom
+        update-types: [version-update:semver-major]
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
       - dependency-name: ical-generator
         update-types: [version-update:semver-major]
       - dependency-name: i18next

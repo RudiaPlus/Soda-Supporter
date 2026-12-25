@@ -233,6 +233,8 @@ fly machine restart <マシンのID> -a my-soda
 1. 「Release」を実行すると、次のバージョンと変更履歴を含むプルリクエストが作成されます。内容を確認し、必要に応じて修正します。
 2. プルリクエストをマージし、「Release」をもう一度実行すると、タグ（`v0.x.y`）と GitHub の Releases が作成されます。
 
+このプルリクエストの検査は、承認するまで始まりません。プルリクエストの画面で「Approve workflows to run」を押してください。
+
 最初のリリースの前に、リポジトリの設定の Actions → General で「Allow GitHub Actions to create and approve pull requests」をオンにしてください。
 
 - 変更履歴には、種類が `feat`、`update`、`fix` のコミットの件名が載ります。
