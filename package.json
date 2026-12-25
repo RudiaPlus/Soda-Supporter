@@ -44,7 +44,7 @@
     "discord.js": "^14.28.1",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.23",
+    "hono": "^5.0.4",
     "i18next": "^26.7.2",
     "ical-generator": "^10.2.0",
     "lucide-react": "^1.84.0",
