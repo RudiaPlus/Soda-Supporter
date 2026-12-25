@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, mergeConfig } from 'vite'
+import { REPOSITORY_URL } from './src/config/project.ts'
 import web from './vite.web.config.ts'
 
 // 公開するデモのサイトのビルド設定。出力は dist/demo で、ファイルを置くだけの場所で配信できる
@@ -15,7 +16,9 @@ export default mergeConfig(
     preview: { host: '127.0.0.1', port: 4174, strictPort: true },
     define: {
       'process.versions.node': JSON.stringify(process.versions.node),
-      'import.meta.env.SODA_GUIDE_URL': JSON.stringify(process.env.SODA_GUIDE_URL || undefined),
+      'import.meta.env.SODA_GUIDE_URL': JSON.stringify(
+        process.env.SODA_GUIDE_URL || `${REPOSITORY_URL}/blob/main/docs/guides`,
+      ),
     },
     resolve: {
       alias: [
