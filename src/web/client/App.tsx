@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import { Trans } from 'react-i18next'
 import type { ApiGuild, MeResponse, Policies } from '../api-types.ts'
 import { ApiFailure, api } from './api.ts'
+import { Credit } from './Credit.tsx'
 import { DemoNote, useDemoLinks } from './Demo.tsx'
 import { Home } from './Home.tsx'
 import { useT } from './i18n.ts'
@@ -94,6 +95,7 @@ export function App() {
             <p className="lead">{t('web:offline.lead')}</p>
           </div>
         )}
+        {load.state !== 'loading' && <Credit />}
       </main>
     </>
   )
@@ -177,6 +179,7 @@ function Dashboard({
               {/* 狭い画面では、サーバーを選ぶまでメニューのタブが無い。ログアウトはここでもできるように */}
               <div className="picker-account">
                 <AccountRow me={me} onLogout={onLogout} />
+                <Credit />
               </div>
             </>
           )}
@@ -311,6 +314,7 @@ function SidePanel({
         </div>
         <DemoNote guideUrl={me.hostGuideUrl} />
         <AccountRow me={me} onLogout={onLogout} />
+        <Credit />
       </aside>
     </SlideMark>
   )

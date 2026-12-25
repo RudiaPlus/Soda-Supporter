@@ -37,6 +37,13 @@
       "dark": "ダーク"
     }
   },
+  "credit": {
+    "copyright": "ソーダ © 2026 RudiaPlus",
+    "licenses": "ライセンス",
+    "pageTitle": "ライセンス - ソーダ",
+    "soda": "ソースコードは MIT License で公開しています。ロゴは MIT License に含みません。",
+    "used": "使用しているソフトウェアとフォント"
+  },
   "demo": {
     "title": "デモを表示しています",
     "lead": "自由に操作できます。再読み込みすると元に戻り、Discord には何も送信されません。",
