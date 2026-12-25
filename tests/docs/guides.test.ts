@@ -56,6 +56,15 @@ it('画面からリンクするガイドが実際にあり、リンクの名前�
   }
 })
 
+it.each(guides)('%s: 注意書きは、行の先頭から書く', (_name, text) => {
+  // 箇条書きの中に書くと、GitHub が枠にせず、[!NOTE] の文字のまま表示する
+  const alerts = text.split(/\r?\n/).filter((line) => line.includes('[!'))
+  for (const line of alerts) {
+    if (line.includes('](')) continue
+    expect(line).toMatch(/^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]$/)
+  }
+})
+
 it('画像は、ガイドで使っているものだけがあり、足りないものも無い', () => {
   const used = guides.flatMap(([, text]) =>
     [...text.matchAll(/images\/[\w/-]+\.png/g)].map((match) => match[0]),
