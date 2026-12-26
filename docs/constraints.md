@@ -89,4 +89,5 @@ Discord やライブラリの制約のうち、開発で問題になりやすい
 
 - Node.js 20 はサポートが終了しています。24 LTS を推奨しますが、20.10 でも動作します。
 - Node.js 20.10 に付属する npm 10.2 は、vitest の peer 依存の解決で異常終了します。`.npmrc` の `legacy-peer-deps=true` で回避しています。
+- drizzle-kit が間接的に使う esbuild は、`package.json` の `overrides` で 0.25 系に上げています。drizzle-kit 0.31 が指定する 0.18 系には脆弱性があるためです。drizzle-kit が `@esbuild-kit/esm-loader` を使わなくなったら、この指定を削除します。
 - Windows の PowerShell では、環境変数を `$env:NAME = "..."` で設定します。
