@@ -102,7 +102,7 @@
   "report": {
     "button": "報告用の情報",
     "title": "### 報告用の情報",
-    "note": "-# 不具合を報告するときに貼ってください。名前やメッセージは入っていません",
+    "note": "-# 不具合を報告するときに貼ってください",
     "version": "ソーダ: {{version}}",
     "node": "Node.js: {{version}}",
     "features": "無効な機能: {{features}}",

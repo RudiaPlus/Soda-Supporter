@@ -84,7 +84,6 @@ export function buildSettingsPanel(
   const scopes: Scope[] = hasCategory ? ['channel', 'category', 'guild'] : ['channel', 'guild']
   const notes = [
     t('settings:noteOrder'),
-    t('settings:noteButtonsStay'),
     ...(canEdit
       ? []
       : [

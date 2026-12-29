@@ -19,7 +19,7 @@ exports[`メッセージの見本 > change-notice-ended > 見た目が意図せ�
         "type": 10,
       },
       {
-        "content": "終了しました。締め切りのお知らせも止まります。",
+        "content": "終了しました。",
         "type": 10,
       },
       {

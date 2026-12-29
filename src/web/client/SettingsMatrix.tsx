@@ -193,7 +193,7 @@ export function SettingsMatrix({
     // 押したらすぐ切り替わって見えるよう、保存を待たずに表示を変える
     setData(withOverride(data, row.level, scopeId, feature.key, enabled))
     setStatus({
-      text: t(nowOn ? 'web:settings.toggled' : 'web:settings.toggledOff', {
+      text: t('web:settings.toggled', {
         row: row.name,
         feature: nameOf(t, feature.key),
         state: onOff(t, nowOn),
