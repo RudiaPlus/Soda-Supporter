@@ -1,8 +1,8 @@
 {
   "heading": "### 📣 {{name}} の変更",
   "projectRenamed": "プロジェクト名の変更：{{from}} → **{{name}}**",
-  "ended": "終了しました。締め切りのお知らせも止まります。",
-  "reopened": "再開しました。締め切りのお知らせも再開します。",
+  "ended": "終了しました。",
+  "reopened": "再開しました。",
   "deadlines": "**締め切り**",
   "tasks": "**タスクの担当**",
   "submissions": "**提出**",

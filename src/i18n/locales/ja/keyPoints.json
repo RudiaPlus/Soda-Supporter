@@ -10,7 +10,7 @@
   "more": "\n-# ほか {{rest}} 件（新しい順に {{shown}} 件を表示）",
   "modalTitle": "要点に追加",
   "modalLabel": "メモ",
-  "modalDescription": "あとで見返したときに分かる一言にします。元の発言から書き換えられます",
+  "modalDescription": "あとで見返したときに分かる一言",
   "added": "📌 {{line}}（このチャンネルの要点: {{total}} 件）",
   "show": "要点を見る",
   "share": "チャンネルに共有する",

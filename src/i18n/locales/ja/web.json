@@ -41,12 +41,12 @@
     "copyright": "ソーダ © 2026 RudiaPlus",
     "licenses": "ライセンス",
     "pageTitle": "ライセンス - ソーダ",
-    "soda": "ソースコードは MIT License で公開しています。ロゴは MIT License に含みません。",
+    "soda": "ソースコードは、ロゴを除いて MIT License で公開しています。",
     "used": "使用しているソフトウェアとフォント"
   },
   "demo": {
     "title": "デモを表示しています",
-    "lead": "自由に操作できます。再読み込みすると元に戻り、Discord には何も送信されません。",
+    "lead": "自由に操作できます。再読み込みすると元に戻ります。",
     "linkStopped": "デモでは、このリンクは開けません。"
   },
   "offline": {
@@ -89,7 +89,7 @@
     "failed": "ログインできませんでした。もう一度試してください。",
     "busy": "ログインが混み合っています。1分ほど待ってから、もう一度試してください。",
     "login": "Discord でログイン",
-    "privacy": "名前と、参加しているサーバーの一覧だけを読み取ります。メッセージは読みません。",
+    "privacy": "読み取るのは、名前と参加しているサーバーの一覧だけです。",
     "policies": {
       "terms": "利用規約",
       "privacy": "プライバシーポリシー"
@@ -99,7 +99,7 @@
     "title": "ログインが設定されていません",
     "lead": "ダッシュボードを使うには、Bot を動かしている人が <code>.env</code> に次の2つを書いてから、Bot を再起動してください。",
     "secretHint": "（32文字以上）",
-    "note": "Discord Developer Portal の OAuth2 → Redirects に、この URL の末尾に /auth/callback を付けたものを登録しておく必要があります。カレンダーの購読はこの設定が無くても使えます。"
+    "note": "Discord Developer Portal の OAuth2 → Redirects に、この URL の末尾に /auth/callback を付けたものを登録しておく必要があります。"
   },
   "guilds": {
     "noneTitle": "ソーダを追加したサーバーがありません",
@@ -156,7 +156,6 @@
     "lockedTitle": "{{source}}・管理権限が無いため変更できません",
     "loadFailed": "設定を読み込めませんでした。",
     "toggled": "「{{row}}」の{{feature}}を{{state}}にしました。",
-    "toggledOff": "「{{row}}」の{{feature}}を{{state}}にしました（送信済みのお知らせのボタンは引き続き使えます）。",
     "forbidden": "この範囲の設定を変更する権限がありません。",
     "legendDiffers": "既定値と違う設定",
     "scopeHeader": "適用範囲",
@@ -168,7 +167,7 @@
   "projects": {
     "done": "完了",
     "overdue": "期限切れ",
-    "renewed": "新しい URL にしました。前の URL はもう使えません。",
+    "renewed": "新しい URL にしました。",
     "cannotRenew": "URL を作り直せるのは、プロジェクトを作った人とサーバーの管理者だけです。",
     "urlFailed": "URL を用意できませんでした。",
     "copyFailed": "ブラウザがコピーを許可しませんでした。URL を選択してコピーしてください。",
@@ -273,7 +272,7 @@
     "save": "保存",
     "noParticipants": "まだ参加者はいません。",
     "waiting": "チームが決まっていない人",
-    "dragHint": "名前をチームへドラッグして入れます。名前を押してから、入れたいチームを選んでも入れられます。",
+    "dragHint": "名前をドラッグするか、押してからチームを選びます。",
     "putHere": "{{name}} さんをここに入れる",
     "putHereFull": "{{name}} さんをここに入れる（定員を超えます）",
     "putBack": "{{name}} さんをチームから外す",
@@ -428,7 +427,7 @@
     "makeLeader": "リーダーにする",
     "leaderOf": "{{name}} さんをリーダーにする",
     "count": "{{count}}件",
-    "dragHint": "タスクをメンバーへドラッグして担当を決めます。タスクを押してから、担当にしたい人を選んでも決められます。",
+    "dragHint": "タスクをドラッグするか、押してから担当の人を選びます。",
     "assignHere": "{{name}} さんの担当にする",
     "unassignHere": "未割り当てに戻す",
     "assigned": "「{{title}}」を {{name}} さんの担当にしました。",
