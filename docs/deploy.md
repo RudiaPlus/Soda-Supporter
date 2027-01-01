@@ -244,6 +244,26 @@ fly machine restart <マシンのID> -a my-soda
 - 最初のバージョンは、release-please の設定の `initial-version` で `0.1.0` に指定しています。
 - release-please を使うのは、公開する前に変更履歴を確認でき、独自の種類である `update` にも対応できるためです。
 
+### Fly.io を自動で更新する
+
+GitHub に次の2つを登録すると、リリースを作成した直後に、そのバージョンを Fly.io にデプロイします。
+
+1. デプロイ用のトークンを作成し、リポジトリの Secrets に `FLY_API_TOKEN` として登録します。このトークンで操作できるのは、指定したアプリだけです。次のコマンドは、有効期限が1年のトークンを作成し、画面に表示せずに登録します。
+
+   ```sh
+   fly tokens create deploy -a my-soda -x 8760h | gh secret set FLY_API_TOKEN
+   ```
+
+2. アプリの名前を、リポジトリの Variables に `FLY_APP` として登録します。
+
+   ```sh
+   gh variable set FLY_APP --body my-soda
+   ```
+
+**リリースを作成する前に、バックアップを作成してください。** データベースの構造が変わるバージョンでは、更新した後に以前のバージョンへ戻せません。
+
+デプロイに失敗した場合は、失敗した実行の画面で「Re-run failed jobs」を押すと、デプロイだけをやり直せます。トークンの期限が切れた場合は、トークンを登録するコマンドをもう一度実行します。
+
 ## 利用状況の集計
 
 ```sh

@@ -15,5 +15,32 @@ concurrency: release
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
     steps:
-      - uses: googleapis/release-please-action@v5
+      - id: release
+        uses: googleapis/release-please-action@v5
+
+  # GITHUB_TOKEN で作ったリリースはほかのワークフローを起動しないので、同じワークフローの中で続ける
+  deploy:
+    needs: release
+    # FLY_APP を登録していないリポジトリ（フォークなど）では、リリースだけを行う
+    if: needs.release.outputs.created == 'true' && vars.FLY_APP != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+          persist-credentials: false
+      # 本番を変更できるトークンを渡すので、タグが書き換えられても中身が変わらないようにコミットで指定する
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
+      - run: flyctl deploy -a "$FLY_APP" --ha=false --remote-only --image-label "$TAG"
+        env:
+          FLY_APP: ${{ vars.FLY_APP }}
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          TAG: ${{ needs.release.outputs.tag }}
