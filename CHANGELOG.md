@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/RudiaPlus/Soda-Supporter/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### 変更
+
+* 見出しとラベルを、定着している名詞に統一する ([#27](https://github.com/RudiaPlus/Soda-Supporter/issues/27)) ([a10efc9](https://github.com/RudiaPlus/Soda-Supporter/commit/a10efc9431aa043850597e5c9d8afe0215391bc9))
+
 ## [0.1.1](https://github.com/RudiaPlus/Soda-Supporter/compare/v0.1.0...v0.1.1) (2027-01-01)
 
 
