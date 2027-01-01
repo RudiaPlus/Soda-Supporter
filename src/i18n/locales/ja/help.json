@@ -114,7 +114,7 @@
   },
   "hello": {
     "title": "### {{greeting}}、ソーダです",
-    "featuresHeading": "**できること**",
+    "featuresHeading": "**主な機能**",
     "features": [
       "⏳ `/プロジェクト` で締め切りを管理する",
       "📝 `/タスク` でだれが何をやるかを決める",

@@ -2,7 +2,7 @@
 
 このプロジェクトは [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)（[日本語訳](https://www.contributor-covenant.org/ja/version/2/1/code_of_conduct/)）を行動規範として採用します。Issue、プルリクエスト、議論の場など、このプロジェクトに関わるすべての場で適用します。
 
-## 大切にすること
+## 基本方針
 
 - 経験、立場、国、言語の違いにかかわらず、誰もが参加しやすい場にします。
 - 意見が異なるときは、相手の人格ではなく、意見の内容について話し合います。

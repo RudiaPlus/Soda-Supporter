@@ -2,7 +2,7 @@
 
 <!-- 変更したことと、その理由を書いてください -->
 
-## 確認したこと
+## 確認内容
 
 - [ ] `npm run check` が成功した
 - [ ] 画面を変更した場合: docs/ui-checklist.md の項目をデモで確認した（Web は `npm run web:preview`、Discord は `npm run gallery`）

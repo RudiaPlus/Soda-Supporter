@@ -25,8 +25,8 @@
       "description": "プロジェクトを見られる人を変更する"
     },
     "who": {
-      "name": "見られる人",
-      "description": "Web とコマンドで見られる人"
+      "name": "公開範囲",
+      "description": "Web とコマンドの公開範囲"
     },
     "end": {
       "name": "終了",

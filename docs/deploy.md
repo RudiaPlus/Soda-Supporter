@@ -238,7 +238,7 @@ fly machine restart <マシンのID> -a my-soda
 最初のリリースの前に、リポジトリの設定の Actions → General で「Allow GitHub Actions to create and approve pull requests」をオンにしてください。
 
 - 変更履歴には、種類が `feat`、`update`、`fix` のコミットの件名が載ります。
-- バージョンの決まりは [CONTRIBUTING.md](../CONTRIBUTING.md) の「版の決まり」にあります。
+- バージョンの規則は [CONTRIBUTING.md](../CONTRIBUTING.md) の「バージョンの規則」にあります。
 - 1.0 より前のリリースには、「Pre-release」の印が付きます。
 - `1.0.0` には自動で上がりません。上げる場合は、本文に `Release-As: 1.0.0` と書いたコミットを追加します。
 - 最初のバージョンは、release-please の設定の `initial-version` で `0.1.0` に指定しています。

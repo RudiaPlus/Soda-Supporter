@@ -13,7 +13,7 @@ import { type PrivateMessage, privateMessage } from './message.ts'
 
 // 場面ごとに分けるのは、「何がしたいか」から使い方を探せるようにするため
 // 文は翻訳ファイルの help.sections にあり、ここでは並べる順だけを決める
-// 順番は README の「できること」とあいさつに合わせる
+// 順番は README の「主な機能」とあいさつに合わせる
 const SECTIONS = [
   'deadlines',
   'tasks',

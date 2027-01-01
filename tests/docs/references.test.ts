@@ -8,7 +8,7 @@ import { BASIC_PERMISSIONS, EVENT_PERMISSIONS } from '../../src/config/invite.ts
 import * as schema from '../../src/db/schema.ts'
 import { commandDefinitions } from '../../src/interactions/index.ts'
 
-// docs に書いた名前（リンク・コマンド・ファイル・環境変数・権限・保存するもの）が、実物と合っているか
+// docs に書いた名前（リンク・コマンド・ファイル・環境変数・権限・保存する情報）が、実物と合っているか
 // 文の正しさまでは分からないが、名前が変わったのに古いまま残るのは、ここで止められる
 // どれを直せばよいかは docs/README.md の「何を変えたら、どこを直すか」
 
@@ -112,7 +112,7 @@ it('目次に、機能とガイドのファイルが全部並んでいる', () =
   expect(guides.filter((name) => !read('docs/guides/README.md').includes(`(${name})`))).toEqual([])
 })
 
-/** README の「できること」に書かないコマンド。理由を書く */
+/** README の「主な機能」に書かないコマンド。理由を書く */
 const NOT_IN_README: Record<string, string> = {
   reminders: '/remind で作ったものを見るだけ',
   'Reply later': '右クリックのメニュー。コマンドの形では書かない',
@@ -123,14 +123,14 @@ type Named = { name: string; name_localizations?: Partial<Record<string, string 
 type Definition = Named & { options?: readonly Named[] }
 
 // 元の名前は英語で、日本語の Discord にだけ日本語の名前が出る。README もそれぞれの名前で書く
-it('README の「できること」に、コマンドがその言語の名前で全部ある', () => {
+it('README の「主な機能」に、コマンドがその言語の名前で全部ある', () => {
   const definitions = commandDefinitions() as readonly Definition[]
   expect(Object.keys(NOT_IN_README).filter((n) => !definitions.some((d) => d.name === n))).toEqual(
     [],
   )
   const shown = definitions.filter(({ name }) => !(name in NOT_IN_README))
   const ja = (one: Named) => one.name_localizations?.ja ?? one.name
-  expect([...slashNames(section(read('README.md'), 'できること'))].sort()).toEqual(
+  expect([...slashNames(section(read('README.md'), '主な機能'))].sort()).toEqual(
     shown.map(ja).sort(),
   )
   const english = read('README.en.md')
@@ -202,7 +202,7 @@ it('使っているライブラリは、README のクレジットに全部ある
   expect(missing).toEqual([])
 })
 
-/** DB の表と、プライバシーポリシーの「保存するもの」の行。表を足したら、どの行に書いたかをここに足す */
+/** DB の表と、プライバシーポリシーの「保存する情報」の行。表を足したら、どの行に書いたかをここに足す */
 const STORED: Record<string, string> = {
   reminders: 'リマインダー・あとで返信',
   key_points: '要点',
