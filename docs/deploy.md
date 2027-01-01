@@ -254,6 +254,12 @@ GitHub に次の2つを登録すると、リリースを作成した直後に、
    fly tokens create deploy -a my-soda -x 8760h | gh secret set FLY_API_TOKEN
    ```
 
+   Windows の PowerShell では、次のコマンドを使ってください。PowerShell 5.1 の `|` は値の先頭に見えない文字を付けるため、登録したトークンが認証に失敗します。
+
+   ```powershell
+   cmd /c "fly tokens create deploy -a my-soda -x 8760h | gh secret set FLY_API_TOKEN"
+   ```
+
 2. アプリの名前を、リポジトリの Variables に `FLY_APP` として登録します。
 
    ```sh
