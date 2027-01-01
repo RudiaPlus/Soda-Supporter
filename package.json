@@ -71,5 +71,10 @@
     "typescript": "^7.1.2",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.4"
+    }
   }
 }
