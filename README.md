@@ -12,7 +12,7 @@
 
 Web ダッシュボードは、[デモのサイト](https://soda-supporter-demo.rudiaplus.workers.dev/)で試せます。Discord へのログインは必要ありません。変更した内容は、再読み込みすると元に戻ります。
 
-## できること
+## 主な機能
 
 **プロジェクトを管理する**
 
@@ -48,7 +48,7 @@ Web ダッシュボードは、[デモのサイト](https://soda-supporter-demo.
 - **自分のサーバーで使いたい人:** [自分でソーダを動かす](docs/guides/host-your-own.md)に、Bot を作るところからの手順があります。
 - **ソーダを導入済みのサーバーの人:** [使い方のガイド](docs/guides/README.md)を見てください。コマンドの一覧は、Discord で `/soda つかいかた` を実行すると見られます。
 
-## 動かし方
+## セットアップ
 
 開発者向けの手順です。使うだけの場合は、[自分でソーダを動かす](docs/guides/host-your-own.md)を参照してください。
 

@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 
 // 作者が動かしているソーダの規約とポリシー（docs/hosted/）は、ひな形を埋めたもの
-// 保存するものを足したとき、ひな形だけ直して、使う人が読むほうが古いまま残るのを防ぐ
+// 保存する情報を足したとき、ひな形だけ直して、使う人が読むほうが古いまま残るのを防ぐ
 
 const read = (path: string) =>
   readFileSync(join(import.meta.dirname, '../../docs', path), 'utf8').replaceAll('\r\n', '\n')
@@ -15,9 +15,9 @@ const section = (text: string, title: string) => {
   return part.replaceAll(/[ -]+/g, ' ')
 }
 
-it('「保存するもの」は、ひな形と同じ', () => {
-  expect(section(read('hosted/privacy.md'), '保存するもの')).toBe(
-    section(read('privacy.md'), '保存するもの'),
+it('「保存する情報」は、ひな形と同じ', () => {
+  expect(section(read('hosted/privacy.md'), '保存する情報')).toBe(
+    section(read('privacy.md'), '保存する情報'),
   )
 })
 
