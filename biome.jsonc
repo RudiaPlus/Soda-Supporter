@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/coverage", "!**/__snapshots__", "!**/db/migrations"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/coverage",
+      "!**/__snapshots__",
+      "!**/db/migrations",
+      // release-please が独自の書式で書き直すので、整形するとリリースのたびに検査が落ちる
+      "!CHANGELOG.md"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
