@@ -5,9 +5,9 @@
   "prerelease": true,
   "include-component-in-tag": false,
   "changelog-sections": [
-    { "type": "feat", "section": "新しくできること" },
-    { "type": "update", "section": "変わったこと" },
-    { "type": "fix", "section": "直したこと" }
+    { "type": "feat", "section": "新規" },
+    { "type": "update", "section": "変更" },
+    { "type": "fix", "section": "修正" }
   ],
   "packages": {
     ".": { "release-type": "node" }
